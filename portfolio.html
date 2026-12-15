@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfólio — Dayall</title>
+  <meta name="description" content="Sites, lojas virtuais e sistemas que a Dayall desenhou e colocou no ar." />
+  <meta property="og:title" content="Portfólio — Dayall" />
+  <meta property="og:description" content="Conheça projetos da Dayall — do conceito à execução." />
+  
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap">
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" href="favicon-192.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="stylesheet" href="assets/style.css?v=20261112c" />
+  <link rel="stylesheet" href="assets/motion.css?v=20261112c" />
+  <style>
+    .port-hero{position:relative;padding:8.5rem 1.5rem 3rem}
+    .port-hero h1{font-family:var(--font-display);font-weight:800;font-size:clamp(3rem,8vw,7rem);line-height:.95;letter-spacing:-.045em;max-width:14ch}
+    .port-hero p{margin-top:1.5rem;font-size:1.15rem;color:var(--fg70);max-width:38rem;line-height:1.6}
+    .port-hero .port-conta{display:flex;gap:2.5rem;margin-top:2.5rem;font-family:var(--font-display)}
+    .port-hero .port-conta b{display:block;font-size:2.4rem;font-weight:800;letter-spacing:-.03em;color:var(--red-texto)}
+    .port-hero .port-conta span{font-size:.85rem;color:var(--fg60)}
+
+    .filtros{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:.5rem;padding:4rem 1.5rem 0}
+    .filtro{padding:.6rem 1.15rem;border:1px solid var(--glass-bd);border-radius:999px;font-size:.9rem;color:var(--fg70);transition:background .3s,color .3s,border-color .3s}
+    .filtro:hover{color:var(--fg);border-color:var(--fg60)}
+    .filtro.on{background:var(--primary);border-color:var(--primary);color:#fff}
+
+    .casos{list-style:none;padding:3rem 1.5rem 6rem;display:grid;gap:clamp(4rem,9vw,8rem)}
+    .caso{display:grid;gap:1.75rem;align-items:center}
+    .caso.fora{display:none}
+    @media (min-width:900px){
+      .caso{grid-template-columns:1.25fr 1fr;gap:4rem}
+      .caso:nth-child(even) .caso-tela{order:2}
+    }
+    .caso-tela{display:block;perspective:1200px}
+    .janela{border-radius:14px;overflow:hidden;background:#151515;border:1px solid var(--glass-bd);box-shadow:0 24px 48px -24px rgba(0,0,0,.7);
+      opacity:0;transform:translateY(20px);transition:opacity .45s ease-out,transform .55s var(--expo)}
+    .caso.on .janela{opacity:1;transform:none}
+    .caso.on .janela.inclina{transition:transform .25s ease-out}
+    .janela-barra{display:flex;align-items:center;gap:.4rem;padding:.65rem .9rem;background:#1d1d1d;border-bottom:1px solid rgba(255,255,255,.06)}
+    .janela-barra i{width:9px;height:9px;border-radius:50%;background:#3a3a3a}
+    .janela-barra i:first-child{background:var(--primary)}
+    .janela-barra span{margin-left:.8rem;flex:1;max-width:22rem;padding:.25rem .8rem;border-radius:999px;background:#111;color:#8a8a8a;font-size:.75rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .janela-img{position:relative;aspect-ratio:4/3;overflow:hidden}
+    .janela-img img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s var(--expo)}
+    .caso-tela:hover .janela-img img{transform:scale(1.04)}
+
+    .caso-num{font-family:var(--font-display);font-weight:800;font-size:.95rem;color:var(--red-texto);letter-spacing:.1em}
+    .caso-nome{display:block;overflow:hidden;margin-top:.6rem;font-family:var(--font-display);font-weight:800;font-size:clamp(2.4rem,5vw,4.2rem);line-height:1;letter-spacing:-.04em}
+    .caso-nome span{display:block;transform:translateY(105%);transition:transform .55s var(--expo) .05s}
+    .caso.on .caso-nome span{transform:none}
+    .caso-tipo{display:inline-block;margin-top:1rem;font-size:.8rem;color:var(--fg60);text-transform:uppercase;letter-spacing:.18em}
+    .caso-desc{margin-top:1rem;font-size:1.05rem;line-height:1.65;color:var(--fg70);max-width:40ch}
+    .caso-feito{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.25rem;list-style:none}
+    .caso-feito li{padding:.35rem .8rem;border:1px solid var(--glass-bd);border-radius:999px;font-size:.8rem;color:var(--fg70)}
+    .caso-link{display:inline-flex;align-items:center;gap:.6rem;margin-top:1.75rem;font-weight:600;color:var(--fg);border-bottom:2px solid var(--primary);padding-bottom:.3rem;transition:gap .3s,color .3s}
+    .caso-link:hover{gap:1rem;color:var(--red-texto)}
+    .caso-texto>*{opacity:0;transform:translateY(12px);transition:opacity .4s ease-out,transform .5s var(--expo)}
+    .caso.on .caso-texto>*{opacity:1;transform:none}
+    .caso.on .caso-texto>:nth-child(3){transition-delay:.06s}
+    .caso.on .caso-texto>:nth-child(4){transition-delay:.1s}
+    .caso.on .caso-texto>:nth-child(5){transition-delay:.14s}
+    .caso.on .caso-texto>:nth-child(6){transition-delay:.18s}
+
+    .port-cta{padding:0 1.5rem 7rem}
+    .port-cta-in{max-width:1280px;margin:0 auto;border-radius:1.5rem;padding:clamp(2.5rem,6vw,5rem) 2rem;text-align:center;background:var(--primary);color:#fff}
+    .port-cta-in h3{font-family:var(--font-display);font-size:clamp(2rem,5vw,3.6rem);font-weight:800;line-height:1.02;letter-spacing:-.035em}
+    .port-cta-in p{margin:1rem auto 0;max-width:32rem;color:rgba(255,255,255,.85)}
+    .port-cta-in .btns{margin-top:2rem;display:flex;flex-wrap:wrap;gap:1.25rem;justify-content:center;align-items:center}
+    .port-cta-in .btn-branco{display:inline-flex;align-items:center;gap:.5rem;padding:.95rem 1.6rem;border-radius:999px;background:#fff;color:#0a0a0a;font-weight:600;transition:transform .3s}
+    .port-cta-in .btn-branco:hover{transform:translateY(-2px)}
+    .port-cta-in .link{color:#fff;text-decoration:underline;text-underline-offset:4px}
+
+    @media (prefers-reduced-motion:reduce){
+      .janela,.janela-img img,.caso-nome span,.caso-texto>*{transition:none;opacity:1;transform:none}
+    }
+  </style>
+</head>
+<body class="page">
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo" aria-label="Dayall">
+      <img src="assets/logo/dayall-wordmark-cropped.png" alt="Dayall" />
+    </a>
+    <div class="nav-links">
+      <a href="index.html"     class="nav-link">Início</a>
+      <a href="planos.html" class="nav-link">Planos</a>
+      <a href="portfolio.html" class="nav-link">Portfólio</a>
+      <a href="sobre.html"     class="nav-link">Sobre</a>
+      <a href="contato.html"   class="nav-link">Contato</a>
+      <a href="https://wa.me/5511950272722?text=Ol%C3%A1%20Dayall%2C%20quero%20saber%20mais"
+         target="_blank" rel="noreferrer" class="btn-primary" style="padding:.5rem 1.25rem;font-size:.875rem;">
+        Falar no WhatsApp
+      </a>
+    </div>
+    <div class="nav-actions">
+      <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+  <div id="mobile-menu">
+    <a href="index.html"     class="nav-link">Início</a>
+    <a href="planos.html" class="nav-link">Planos</a>
+    <a href="portfolio.html" class="nav-link">Portfólio</a>
+    <a href="sobre.html"     class="nav-link">Sobre</a>
+    <a href="contato.html"   class="nav-link">Contato</a>
+    <a href="https://wa.me/5511950272722?text=Ol%C3%A1%20Dayall%2C%20quero%20saber%20mais"
+       target="_blank" rel="noreferrer" class="btn-primary" style="text-align:center;">
+      Falar no WhatsApp
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="port-hero container">
+  <h1>Projetos que já estão <span class="troca"><span class="red">no ar.</span><span class="red serif">vendendo.</span><span class="red">trabalhando.</span></span></h1>
+  <p>Sites, lojas e sistemas que a Dayall desenhou e colocou para funcionar. Clique e veja cada um por dentro.</p>
+</section>
+
+<div class="faixas" aria-hidden="true">
+  <div class="faixa faixa-a"><div class="trilho"><span>Websites</span><span class="serif">e-commerce</span><span>Sistemas</span><span class="serif">ferramentas</span><span>Websites</span><span class="serif">e-commerce</span><span>Sistemas</span><span class="serif">ferramentas</span></div></div>
+  <div class="faixa faixa-b"><div class="trilho"><span>Feito pela Dayall</span><span class="serif">no ar</span><span>Feito pela Dayall</span><span class="serif">no ar</span><span>Feito pela Dayall</span><span class="serif">no ar</span><span>Feito pela Dayall</span><span class="serif">no ar</span></div></div>
+</div>
+
+<div class="filtros container" id="filtros" role="group" aria-label="Filtrar projetos">
+  <button class="filtro on" data-f="todos">Todos</button>
+  <button class="filtro" data-f="websites">Websites</button>
+  <button class="filtro" data-f="ecommerce">E-commerce</button>
+  <button class="filtro" data-f="sistemas">Sistemas</button>
+  <button class="filtro" data-f="ferramentas">Ferramentas</button>
+</div>
+
+<ul class="casos container">
+  <li class="caso" data-cat="sistemas">
+    <a class="caso-tela" href="https://dayallsys.com.br/" target="_blank" rel="noreferrer" aria-label="Abrir Dayall Sys" data-tilt>
+      <div class="janela">
+        <div class="janela-barra"><i></i><i></i><i></i><span>dayallsys.com.br</span></div>
+        <div class="janela-img"><img src="assets/portfolio/dayallsys-cover.jpg" alt="Dayall Sys" loading="lazy" decoding="async"></div>
+      </div>
+    </a>
+    <div class="caso-texto">
+      <span class="caso-num">01</span>
+      <h2 class="caso-nome"><span>Dayall Sys</span></h2>
+      <span class="caso-tipo">Sistema de gestão · produto Dayall</span>
+      <p class="caso-desc">Sistema de gestão em nuvem para o comércio: PDV com leitor de código de barras, caixa, estoque, financeiro e relatórios numa tela só. Funciona no computador do balcão e no celular, sem instalar nada.</p>
+      <ul class="caso-feito"><li>PDV e caixa</li><li>Estoque</li><li>Financeiro</li><li>Relatórios</li><li>Orçamento pelo WhatsApp</li></ul>
+      <a class="caso-link" href="https://dayallsys.com.br/" target="_blank" rel="noreferrer">Ver projeto <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="7 17 17 7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+    </div>
+  </li>
+  <li class="caso" data-cat="ecommerce">
+    <a class="caso-tela" href="https://cabeloshow.com.br/" target="_blank" rel="noreferrer" aria-label="Abrir Cabelo Show" data-tilt>
+      <div class="janela">
+        <div class="janela-barra"><i></i><i></i><i></i><span>cabeloshow.com.br</span></div>
+        <div class="janela-img"><img src="assets/portfolio/cabeloshow-cover.jpg" alt="Cabelo Show" loading="lazy" decoding="async"></div>
+      </div>
+    </a>
+    <div class="caso-texto">
+      <span class="caso-num">02</span>
+      <h2 class="caso-nome"><span>Cabelo Show</span></h2>
+      <span class="caso-tipo">E-commerce</span>
+      <p class="caso-desc">Loja online de cabeças de treino, cabelo natural, fibras para tranças e produtos para salão e barbearia. Catálogo por categoria, preço no Pix, frete e compra pelo celular.</p>
+      <ul class="caso-feito"><li>Loja virtual</li><li>Catálogo</li><li>Pagamento e frete</li><li>WhatsApp</li></ul>
+      <a class="caso-link" href="https://cabeloshow.com.br/" target="_blank" rel="noreferrer">Ver projeto <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="7 17 17 7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+    </div>
+  </li>
+  <li class="caso" data-cat="websites">
+    <a class="caso-tela" href="https://www.portariatruth.com.br/" target="_blank" rel="noreferrer" aria-label="Abrir Portaria Truth" data-tilt>
+      <div class="janela">
+        <div class="janela-barra"><i></i><i></i><i></i><span>portariatruth.com.br</span></div>
+        <div class="janela-img"><img src="assets/portfolio/portariatruth-cover.jpg" alt="Portaria Truth" loading="lazy" decoding="async"></div>
+      </div>
+    </a>
+    <div class="caso-texto">
+      <span class="caso-num">03</span>
+      <h2 class="caso-nome"><span>Portaria Truth</span></h2>
+      <span class="caso-tipo">Website institucional</span>
+      <p class="caso-desc">Website institucional desenvolvido para a Portaria Truth.</p>
+      <ul class="caso-feito"><li>Website</li><li>Responsivo</li></ul>
+      <a class="caso-link" href="https://www.portariatruth.com.br/" target="_blank" rel="noreferrer">Ver projeto <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="7 17 17 7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+    </div>
+  </li>
+  <li class="caso" data-cat="websites">
+    <a class="caso-tela" href="https://eventos.cluba.com.br/" target="_blank" rel="noreferrer" aria-label="Abrir Eventos Cluba" data-tilt>
+      <div class="janela">
+        <div class="janela-barra"><i></i><i></i><i></i><span>eventos.cluba.com.br</span></div>
+        <div class="janela-img"><img src="assets/portfolio/eventoscluba-cover.jpg" alt="Eventos Cluba" loading="lazy" decoding="async"></div>
+      </div>
+    </a>
+    <div class="caso-texto">
+      <span class="caso-num">04</span>
+      <h2 class="caso-nome"><span>Eventos Cluba</span></h2>
+      <span class="caso-tipo">Website de eventos</span>
+      <p class="caso-desc">Website de eventos desenvolvido para a Cluba.</p>
+      <ul class="caso-feito"><li>Website</li><li>Eventos</li></ul>
+      <a class="caso-link" href="https://eventos.cluba.com.br/" target="_blank" rel="noreferrer">Ver projeto <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="7 17 17 7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+    </div>
+  </li>
+  <li class="caso" data-cat="websites">
+    <a class="caso-tela" href="https://dayall.com.br/p/picpay-cc3e67/" target="_blank" rel="noreferrer" aria-label="Abrir conceito PicPay" data-tilt>
+      <div class="janela">
+        <div class="janela-barra"><i></i><i></i><i></i><span>conceito · PicPay</span></div>
+        <div class="janela-img"><img src="assets/portfolio/picpay-cover.jpg" alt="Conceito de site para o PicPay" loading="lazy" decoding="async"></div>
+      </div>
+    </a>
+    <div class="caso-texto">
+      <span class="caso-num">05</span>
+      <h2 class="caso-nome"><span>PicPay</span></h2>
+      <span class="caso-tipo">Conceito · site institucional premium</span>
+      <p class="caso-desc">Modelo autoral (não oficial) de como apresentaríamos o PicPay: um único cartão viaja pela página, gira, troca de versão e se conecta a cada pessoa e recurso do app.</p>
+      <ul class="caso-feito"><li>Motion de conexões</li><li>Cartão 3D</li><li>Responsivo</li><li>Conceito</li></ul>
+      <a class="caso-link" href="https://dayall.com.br/p/picpay-cc3e67/" target="_blank" rel="noreferrer">Ver conceito <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="7 17 17 7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+    </div>
+  </li>
+  <li class="caso" data-cat="ferramentas">
+    <a class="caso-tela" href="https://pdfall.dayall.com.br/" target="_blank" rel="noreferrer" aria-label="Abrir PDFall" data-tilt>
+      <div class="janela">
+        <div class="janela-barra"><i></i><i></i><i></i><span>pdfall.dayall.com.br</span></div>
+        <div class="janela-img" style="background:#E5322D"><img src="assets/portfolio/pdfall-cover.jpg" alt="PDFall" loading="lazy" decoding="async" style="object-fit:contain"></div>
+      </div>
+    </a>
+    <div class="caso-texto">
+      <span class="caso-num">06</span>
+      <h2 class="caso-nome"><span>PDFall</span></h2>
+      <span class="caso-tipo">Ferramenta · produto Dayall</span>
+      <p class="caso-desc">Ferramenta gratuita de pré-impressão e imposição de PDF, 100% no navegador — sem instalar, sem enviar arquivos.</p>
+      <ul class="caso-feito"><li>Imposição de PDF</li><li>Roda no navegador</li></ul>
+      <a class="caso-link" href="https://pdfall.dayall.com.br/" target="_blank" rel="noreferrer">Ver projeto <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="7 17 17 7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+    </div>
+  </li>
+  <li class="caso" data-cat="ferramentas">
+    <a class="caso-tela" href="https://desdobra.dayall.com.br/" target="_blank" rel="noreferrer" aria-label="Abrir Desdobra" data-tilt>
+      <div class="janela">
+        <div class="janela-barra"><i></i><i></i><i></i><span>desdobra.dayall.com.br</span></div>
+        <div class="janela-img"><img src="assets/portfolio/desdobra-cover-2.jpg" alt="Desdobra, gerador de facas para embalagens" loading="lazy" decoding="async"></div>
+      </div>
+    </a>
+    <div class="caso-texto">
+      <span class="caso-num">07</span>
+      <h2 class="caso-nome"><span>Desdobra</span></h2>
+      <span class="caso-tipo">Ferramenta · produto Dayall</span>
+      <p class="caso-desc">Gerador gratuito de facas para embalagens: escolha um dos 19 modelos, digite largura, profundidade e altura e baixe a faca em PDF, SVG ou DXF, em escala real, com a caixa montada em 3D.</p>
+      <ul class="caso-feito"><li>19 modelos de caixa</li><li>PDF, SVG e DXF</li><li>Prévia 3D</li></ul>
+      <a class="caso-link" href="https://desdobra.dayall.com.br/" target="_blank" rel="noreferrer">Ver projeto <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="7 17 17 7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+    </div>
+  </li>
+</ul>
+
+<!-- CTA -->
+<div class="port-cta">
+  <div class="port-cta-in">
+    <h3>O próximo pode ser o seu.</h3>
+    <p>Conta o que você precisa. A gente entende, propõe e entrega.</p>
+    <div class="btns">
+      <a href="https://wa.me/5511950272722?text=Ol%C3%A1%20Dayall%2C%20vi%20o%20portf%C3%B3lio" target="_blank" rel="noreferrer" class="btn-branco">Falar no WhatsApp <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      <a href="contato.html" class="link">Enviar uma mensagem</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo"><img src="assets/logo/dayall-wordmark-cropped.png" alt="Dayall"/></div>
+      <p class="footer-desc">Agência digital especializada em websites, design e automações com IA.</p>
+    </div>
+    <div>
+      <p class="footer-heading">Navegação</p>
+      <div class="footer-links">
+        <a href="index.html">Início</a>
+        <a href="planos.html">Planos</a><a href="portfolio.html">Portfólio</a>
+        <a href="sobre.html">Sobre</a>
+        <a href="contato.html">Contato</a>
+      </div>
+    </div>
+    <div>
+      <p class="footer-heading">Contato</p>
+      <div class="footer-links">
+        <a href="mailto:vendas@dayall.com.br">vendas@dayall.com.br</a>
+        <a href="https://dayall.com.br">dayall.com.br</a>
+        <span style="color:var(--fg70)">Embu das Artes, SP</span>
+        <a href="https://instagram.com/dayallbr" target="_blank" rel="noreferrer">@dayallbr</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p id="footer-year">© 2025 Dayall. Todos os direitos reservados.</p>
+    <p>Feito com precisão em Embu das Artes, SP.</p>
+  </div>
+</footer>
+
+<script src="assets/main.js?v=20261112c"></script>
+<script src="assets/motion.js?v=20261112c"></script>
+<script>
+  document.getElementById('footer-year').textContent=`© ${new Date().getFullYear()} Dayall. Todos os direitos reservados.`;
+  const casos=[...document.querySelectorAll('.caso')];
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px 25% 0px',threshold:0});
+  casos.forEach(c=>io.observe(c));
+  document.querySelectorAll('.filtro').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('.filtro').forEach(x=>x.classList.toggle('on',x===b));
+    casos.forEach(c=>{const ok=b.dataset.f==='todos'||c.dataset.cat===b.dataset.f;c.classList.toggle('fora',!ok);if(ok)c.classList.add('on')});
+  }));
+</script>
+</body>
+</html>

@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dayall — Presença digital que converte</title>
+  <meta name="description" content="Websites, design e automações com IA para negócios que querem crescer. Agência digital em Embu das Artes, SP." />
+  <meta property="og:title" content="Dayall — Presença digital que converte" />
+  <meta property="og:description" content="Websites, design e automações com IA. Agência digital em Embu das Artes, SP." />
+  <meta property="og:image" content="og-image.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap">
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" href="favicon-192.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="stylesheet" href="assets/style.css?v=20261112b" />
+  <link rel="stylesheet" href="assets/motion.css?v=20261112b" />
+  <style>
+  /* ── Hero ────────────────────────────────────────────── */
+  .hero{position:relative;min-height:88svh;display:flex;align-items:flex-start;overflow:hidden;padding:88px 0 2.5rem}
+  @media(min-width:768px){.hero{padding-top:6rem}}
+  .hero-bg{position:absolute;inset:0}
+  .hero-blob1{width:500px;height:500px;background:radial-gradient(circle,rgba(192,0,26,.35),transparent 60%);top:-100px;left:-100px}
+  .hero-blob2{width:400px;height:400px;background:radial-gradient(circle,rgba(255,255,255,.06),transparent 70%);bottom:-100px;right:-50px;animation-delay:-5s}
+  .hero-diag{position:absolute;inset:0;width:100%;height:100%;opacity:.07;pointer-events:none}
+  .hero-content{position:relative;max-width:1280px;margin:0 auto;padding:0 1.5rem;width:100%}
+
+  .hero-badge{display:inline-flex;align-items:center;gap:.5rem;border-radius:9999px;padding:.375rem 1rem;font-size:.7rem;text-transform:uppercase;letter-spacing:.2em;color:rgba(245,245,245,.7);opacity:0;animation:fade-blur .8s .1s both ease}
+  .hero-badge-dot{width:6px;height:6px;border-radius:9999px;background:#c0001a;animation:pulse 2s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.2)}}
+
+  .hero-h1{margin-top:1.25rem;font-size:clamp(2.8rem,8vw,6rem);font-weight:800;text-wrap:balance;opacity:0;clip-path:inset(100% 0 0 0);animation:clip-in 1s .2s both cubic-bezier(.16,1,.3,1)}
+  .hero-h1 .red{color:#c0001a}
+  .hero-p{margin-top:1.25rem;max-width:36rem;font-size:1.1rem;color:rgba(245,245,245,.7);line-height:1.6;opacity:0;transform:translateY(20px);animation:fade-up .8s .45s both ease}
+  .hero-ctas{margin-top:1.75rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center;opacity:0;transform:translateY(20px);animation:fade-up .8s .65s both ease}
+
+  @keyframes clip-in{from{clip-path:inset(100% 0 0 0);opacity:0}to{clip-path:inset(0% 0 0 0);opacity:1}}
+  @keyframes fade-up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+  @keyframes fade-blur{from{opacity:0;filter:blur(10px)}to{opacity:1;filter:blur(0)}}
+
+  .hero-grid{display:grid;gap:2.5rem;align-items:center}
+  @media(min-width:960px){.hero-grid{grid-template-columns:1.25fr .75fr}}
+  .hero-card{position:relative;justify-self:center;width:min(78vw,340px);aspect-ratio:9/14;border-radius:28px;overflow:hidden;transform:rotate(3deg);box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08);opacity:0;animation:card-in 1.1s .7s both var(--spring)}
+  .hero-card video{width:100%;height:100%;object-fit:cover}
+  .hero-card-rotulo{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(10,10,10,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:16px;padding:.7rem .9rem;font-size:.8rem;color:#f5f5f5;line-height:1.35}
+  .hero-card-rotulo b{display:block;font-family:var(--font-display);font-size:1rem}
+  .hero-card-fita{position:absolute;top:14px;left:-34px;transform:rotate(-38deg);background:var(--primary);color:#fff;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;padding:.35rem 2.6rem;font-weight:600}
+  @keyframes card-in{from{opacity:0;transform:rotate(12deg) translateY(80px) scale(.85)}to{opacity:1;transform:rotate(3deg)}}
+  .hero-desce{margin-top:2.2rem;display:inline-flex;align-items:center;gap:.6rem;font-size:.75rem;letter-spacing:.25em;text-transform:uppercase;color:var(--fg60);opacity:0;animation:fade-up .8s 1.1s both ease}
+  .hero-desce i{width:1px;height:34px;background:linear-gradient(var(--primary),transparent);display:inline-block;animation:desce 1.6s ease-in-out infinite}
+  @keyframes desce{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+  .secao-titulo{font-size:clamp(2rem,4.5vw,3.4rem);font-weight:800;letter-spacing:-.035em;margin-top:1rem}
+  .planos-teaser{padding:8rem 1.5rem 6rem;position:relative;overflow:hidden}
+  .monitor-bloco{display:grid;gap:2.5rem;align-items:center;max-width:1280px;margin:0 auto}
+  @media(min-width:900px){.monitor-bloco{grid-template-columns:.8fr 1.2fr}}
+
+  /* ── Services ─────────────────────────────────────────── */
+  .services{padding:8rem 1.5rem;position:relative;overflow:hidden}
+  .services-grid{margin-top:4rem;display:grid;gap:1.5rem}
+  @media(min-width:768px){.services-grid{grid-template-columns:repeat(3,1fr)}}
+  .service-card{border-radius:1rem;padding:2rem;transition:border-color .3s,transform .45s cubic-bezier(.25,1,.5,1),box-shadow .45s}
+  .service-card:hover{border-color:rgba(192,0,26,.4)!important;transform:translateY(-10px) scale(1.015);box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 0 1px rgba(192,0,26,.1)}
+  .service-icon{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:.75rem;background:rgba(192,0,26,.1);color:#c0001a;transition:background .25s,color .25s,transform .35s cubic-bezier(.34,1.56,.64,1)}
+  .service-card:hover .service-icon{background:#c0001a;color:#fff;transform:scale(1.12) rotate(-5deg)}
+  .service-icon svg{width:24px;height:24px;stroke-width:1.8}
+  .service-card h3{margin-top:1.5rem;font-size:1.3rem;font-weight:700}
+  .service-card p{margin-top:.75rem;color:rgba(245,245,245,.7);line-height:1.6}
+
+  /* ── LogoBuild ────────────────────────────────────────── */
+  .logobuild{padding:8rem 1.5rem;overflow:hidden;position:relative}
+  .logobuild-inner{display:grid;gap:2.5rem}
+  @media(min-width:1024px){.logobuild-inner{grid-template-columns:1.55fr .85fr;align-items:center}}
+  .logobuild-stage{aspect-ratio:2.2;border-radius:2rem;overflow:hidden;position:relative;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+  @media(min-width:640px){.logobuild-stage{aspect-ratio:2.35}}
+  @media(min-width:1024px){.logobuild-stage{aspect-ratio:2.8}}
+  .logobuild-stage-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:32px 32px;-webkit-mask-image:radial-gradient(ellipse at center,black 60%,transparent 100%);mask-image:radial-gradient(ellipse at center,black 60%,transparent 100%)}
+  .logobuild-canvas{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:.5rem}
+  .logobuild-canvas-inner{position:relative;width:190%;max-width:none;aspect-ratio:4}
+  @media(min-width:640px){.logobuild-canvas-inner{width:185%}}
+  @media(min-width:1024px){.logobuild-canvas-inner{width:175%}}
+  .logo-layer{position:absolute;inset:0;opacity:0;transition:opacity .5s ease}
+  .logo-layer.active{opacity:1}
+  .logo-layer img{width:100%;height:100%;object-fit:contain}
+  .logo-layer .fill{width:100%;height:100%}
+  .logobuild-phases{list-style:none;display:flex;flex-direction:column;gap:1.25rem}
+  .phase-item{display:flex;gap:1rem;align-items:flex-start}
+  .phase-num{flex-shrink:0;width:40px;height:40px;border-radius:9999px;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:.875rem;font-weight:700;color:#c0001a;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);transition:background .3s,border-color .3s,transform .3s cubic-bezier(.34,1.56,.64,1)}
+  .phase-item:hover .phase-num{background:rgba(192,0,26,.15);border-color:rgba(192,0,26,.4);transform:scale(1.1)}
+  .phase-item h3{font-size:1.1rem;font-weight:700}
+  .phase-item p{font-size:.875rem;color:rgba(245,245,245,.7);margin-top:.2rem}
+
+  /* ── Process ──────────────────────────────────────────── */
+  .process{padding:8rem 1.5rem;overflow:hidden;position:relative}
+  .process-steps{margin-top:5rem;display:grid;gap:2.5rem;position:relative}
+  @media(min-width:768px){.process-steps{grid-template-columns:repeat(4,1fr)}}
+  .process-connector{display:none;position:absolute;top:32px;left:0;right:0;height:1px;background:linear-gradient(to right,#c0001a,rgba(245,245,245,.2),transparent)}
+  @media(min-width:768px){.process-connector{display:block}}
+  .process-num{width:64px;height:64px;border-radius:9999px;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:1.25rem;font-weight:700;color:#c0001a;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);transition:background .3s,transform .4s cubic-bezier(.34,1.56,.64,1),box-shadow .3s}
+  .process-step:hover .process-num{background:rgba(192,0,26,.15);transform:scale(1.08);box-shadow:0 0 20px rgba(192,0,26,.3)}
+  .process-step h3{margin-top:1.5rem;font-size:1.3rem}
+  .process-step p{margin-top:.5rem;color:rgba(245,245,245,.7)}
+
+  /* ── Results ──────────────────────────────────────────── */
+  .results{padding:8rem 1.5rem}
+  .results-grid{margin-top:4rem;display:grid;gap:1.5rem}
+  @media(min-width:768px){.results-grid{grid-template-columns:repeat(3,1fr)}}
+  .result-card{border-radius:1rem;padding:2.5rem;transition:transform .45s cubic-bezier(.25,1,.5,1),border-color .3s,box-shadow .45s}
+  .result-card:hover{transform:translateY(-8px) scale(1.02);border-color:rgba(192,0,26,.3)!important;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+  .result-number{font-family:var(--font-display);font-size:clamp(3.5rem,6vw,5rem);font-weight:800;color:#c0001a}
+  .result-label{margin-top:1rem;color:rgba(245,245,245,.7);line-height:1.5}
+
+  /* ── CTA ──────────────────────────────────────────────── */
+  .cta-section{padding:8rem 1.5rem;overflow:hidden;position:relative}
+  .cta-blob{width:700px;height:700px;background:radial-gradient(circle,rgba(192,0,26,.35),transparent 60%);top:-20%;left:30%}
+  .cta-overlay{position:absolute;inset:0;backdrop-filter:blur(80px);-webkit-backdrop-filter:blur(80px);background:rgba(10,10,10,.4)}
+  .cta-inner{position:relative;max-width:60rem;margin:0 auto;text-align:center}
+  .cta-inner h2{font-size:clamp(2rem,5vw,4rem);font-weight:800;text-wrap:balance;line-height:1.05}
+  .cta-inner p{margin-top:1.5rem;color:rgba(245,245,245,.7);max-width:36rem;margin-inline:auto}
+  .cta-btns{margin-top:2.5rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:center}
+
+  /* ── Portfolio teaser ─────────────────────────────────── */
+  .portfolio-teaser{padding:0 1.5rem 2.5rem;margin-top:-3rem}
+  .portfolio-teaser-inner{max-width:1280px;margin:0 auto;border-radius:1.5rem;padding:2.5rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem;transition:border-color .3s,transform .4s cubic-bezier(.25,1,.5,1)}
+  .portfolio-teaser-inner:hover{border-color:rgba(192,0,26,.3)!important;transform:translateY(-4px)}
+  .portfolio-teaser h3{margin-top:.5rem;font-size:clamp(1.25rem,3vw,1.875rem);font-weight:700}
+  </style>
+</head>
+<body class="page">
+<template id="intro-quadros">
+  <div class="frase" data-ms="620">Você abre<br>o Google.</div>
+  <div class="frase" data-tema="claro" data-ms="620">Procura <span class="serif">um negócio</span>.</div>
+  <div class="frase" data-ms="680">Quem aparece <span style="color:#c0001a">primeiro</span>?</div>
+  <div class="frase" data-tema="vermelho" data-ms="760">Quem <span class="serif">é</span> a Dayall?</div>
+  <img data-ms="700" src="assets/logo/dayall-wordmark-cropped.png" alt="">
+</template>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo" aria-label="Dayall — Início">
+      <img src="assets/logo/dayall-wordmark-cropped.png" alt="Dayall" />
+    </a>
+    <div class="nav-links">
+      <a href="index.html"     class="nav-link">Início</a>
+      <a href="planos.html" class="nav-link">Planos</a>
+      <a href="portfolio.html" class="nav-link">Portfólio</a>
+      <a href="sobre.html"     class="nav-link">Sobre</a>
+      <a href="contato.html"   class="nav-link">Contato</a>
+      <a href="https://wa.me/5511950272722?text=Ol%C3%A1%20Dayall%2C%20quero%20saber%20mais" target="_blank" rel="noreferrer" class="btn-primary" data-magnetic style="padding:.5rem 1.25rem;font-size:.875rem;">Falar no WhatsApp</a>
+    </div>
+    <div class="nav-actions">
+      <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="mobile-menu">
+    <a href="index.html" class="nav-link">Início</a>
+    <a href="planos.html" class="nav-link">Planos</a>
+    <a href="portfolio.html" class="nav-link">Portfólio</a>
+    <a href="sobre.html" class="nav-link">Sobre</a>
+    <a href="contato.html" class="nav-link">Contato</a>
+    <a href="https://wa.me/5511950272722?text=Ol%C3%A1%20Dayall%2C%20quero%20saber%20mais" target="_blank" rel="noreferrer" class="btn-primary" style="text-align:center;">Falar no WhatsApp</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="animated-grid hero-bg"></div>
+  <div class="blob float-slow hero-blob1"></div>
+  <div class="blob float-slow hero-blob2"></div>
+  <svg class="hero-diag" preserveAspectRatio="none" aria-hidden="true">
+    <defs><pattern id="diag" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="40" stroke="white" stroke-width="1"/></pattern></defs>
+    <rect width="100%" height="100%" fill="url(#diag)"/>
+  </svg>
+  <div class="hero-content hero-grid">
+    <div class="hero-texto">
+      <span class="hero-badge glass"><span class="hero-badge-dot"></span>Websites · Design · IA</span>
+      <h1 class="hero-h1">Presença digital<br>que <span class="troca"><span class="red">converte.</span><span class="red serif">aparece.</span><span class="red">é chamada.</span><span class="red serif">é lembrada.</span></span></h1>
+      <p class="hero-p">Websites, design e automações com IA para negócios que querem crescer de verdade.</p>
+      <div class="hero-ctas">
+        <a href="https://wa.me/5511950272722?text=Ol%C3%A1%20Dayall%2C%20quero%20um%20or%C3%A7amento" target="_blank" rel="noreferrer" class="btn-primary" data-magnetic>
+          Falar no WhatsApp
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a href="portfolio.html" class="btn-outline" data-magnetic>Ver portfólio</a>
+      </div>
+      <a href="#quem" class="hero-desce"><i></i>Role e descubra quem é a Dayall</a>
+    </div>
+    <div class="hero-cena" data-tilt>
+      <div class="hero-cena-in">
+        <video src="assets/video/hero-estudio.mp4" poster="assets/video/hero-estudio.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAIXAS -->
+<div class="faixas" aria-hidden="true">
+  <div class="faixa faixa-a"><div class="trilho"><span>Websites</span><span class="serif">design</span><span>Automações com IA</span><span class="serif">identidade visual</span><span>Landing pages</span><span>Websites</span><span class="serif">design</span><span>Automações com IA</span><span class="serif">identidade visual</span><span>Landing pages</span></div></div>
+  <div class="faixa faixa-b"><div class="trilho"><span>Quem é a Dayall?</span><span class="serif">role e descubra</span><span>Quem é a Dayall?</span><span class="serif">role e descubra</span><span>Quem é a Dayall?</span><span class="serif">role e descubra</span><span>Quem é a Dayall?</span><span class="serif">role e descubra</span></div></div>
+</div>
+
+<!-- MANIFESTO: QUEM É A DAYALL (ref. alternância preto/branco + colagem) -->
+<section class="presa manifesto" id="quem" aria-label="Quem é a Dayall">
+  <div class="presa-tela">
+    <div class="cena"><div><h2>Quem é a <span class="red">Dayall</span>?</h2></div></div>
+    <div class="cena" data-tema="claro"><div><h2>Cabeça de <span style="white-space:nowrap"><span class="serif red">designer</span>.</span> Alma de <span style="white-space:nowrap"><span class="red">tecnologia</span>.</span></h2></div></div>
+    <div class="cena" data-tema="vermelho">
+      <div class="colagem">
+        <span class="recorte" style="left:2%;top:6%;--r:-8deg;transition-delay:.05s">Websites</span>
+        <span class="recorte preto" style="right:4%;top:2%;--r:6deg;transition-delay:.12s"><span class="serif">design</span></span>
+        <span class="recorte preto" style="left:5%;bottom:16%;--r:5deg;transition-delay:.19s">Automações com IA</span>
+        <span class="recorte" style="right:2%;bottom:10%;--r:-6deg;transition-delay:.26s">identidade <span class="serif">visual</span></span>
+        <span class="recorte" style="left:28%;top:18%;--r:3deg;transition-delay:.33s"><span class="serif">landing pages</span></span>
+        <span class="recorte preto" style="left:26%;bottom:2%;--r:-3deg;transition-delay:.4s">Coração de <span class="serif">Embu das Artes</span></span>
+        <img class="colagem-logo" src="assets/logo/dayall-wordmark-cropped.png" alt="Dayall">
+      </div>
+    </div>
+    <span class="presa-cont">01 / 03</span>
+    <span class="presa-dica">role ↓</span>
+    <span class="presa-barra"></span>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section class="servicos container">
+  <h2 class="secao-titulo" data-anim="fade-up">O que <span class="serif red">fazemos</span>.</h2>
+  <ul class="serv-lista">
+    <li class="serv"><a href="portfolio.html">
+      <span class="serv-nome"><span>Websites &amp; Landing Pages</span></span>
+      <span class="serv-desc">Sites rápidos, responsivos e construídos para converter visitantes em clientes.</span>
+      <span class="serv-seta" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+    </a></li>
+    <li class="serv"><a href="portfolio.html">
+      <span class="serv-nome"><span>Design &amp; Identidade Visual</span></span>
+      <span class="serv-desc">Marcas e interfaces com personalidade — do logotipo ao sistema completo.</span>
+      <span class="serv-seta" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+    </a></li>
+    <li class="serv"><a href="portfolio.html">
+      <span class="serv-nome"><span>Automações com IA</span></span>
+      <span class="serv-desc">Fluxos inteligentes que economizam tempo e elevam a operação do seu negócio.</span>
+      <span class="serv-seta" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+    </a></li>
+  </ul>
+</section>
+
+<!-- PLANOS: PÓDIO (ref. pódio com contagem) -->
+<section class="planos-teaser">
+  <div class="animated-grid" style="position:absolute;inset:0;opacity:.35;"></div>
+  <div class="container" style="position:relative;text-align:center;">
+    <h2 class="secao-titulo">Escolha o seu <span class="serif red">degrau</span>.</h2>
+    <p style="margin:1rem auto 0;color:var(--fg70);max-width:34rem;line-height:1.6;">Perfil no Google, site e WhatsApp numa mensalidade. Sem fidelidade.</p>
+    <div class="podio">
+      <a href="planos.html#planos" class="degrau"><div class="degrau-topo"><span class="degrau-selo">&nbsp;</span><div class="degrau-nome">Essencial</div><div class="degrau-preco"><span data-conta-podio="149" data-pre="R$ ">R$ 0</span><small>/mês</small></div></div><div class="degrau-bloco">2</div></a>
+      <a href="planos.html#planos" class="degrau top"><div class="degrau-topo"><span class="degrau-selo"><span class="so-pc">Indicado para a maioria</span><span class="so-cel">Indicado</span></span><div class="degrau-nome">Presença</div><div class="degrau-preco"><span data-conta-podio="199" data-pre="R$ ">R$ 0</span><small>/mês</small></div></div><div class="degrau-bloco">1</div></a>
+      <a href="planos.html#planos" class="degrau"><div class="degrau-topo"><span class="degrau-selo">&nbsp;</span><div class="degrau-nome">Completo</div><div class="degrau-preco"><span data-conta-podio="299" data-pre="R$ ">R$ 0</span><small>/mês</small></div></div><div class="degrau-bloco">3</div></a>
+    </div>
+    <div class="podio-chao"></div>
+    <a href="planos.html" class="btn-primary" data-magnetic style="margin-top:2.5rem;">Comparar os planos
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+  </div>
+</section>
+
+<!-- LOGO BUILD -->
+<section class="logobuild">
+  <div class="animated-grid" style="position:absolute;inset:0;opacity:.3;"></div>
+  <div class="blob" style="width:600px;height:600px;background:radial-gradient(circle,rgba(192,0,26,.35),transparent 60%);top:10%;left:-10%;"></div>
+  <div class="container" style="position:relative;">
+    <div data-anim="fade-up">
+            <h2 style="margin-top:1rem;font-size:clamp(2.4rem,5vw,4.2rem);font-weight:800;max-width:32rem;">Do diagnóstico à <span class="serif red">entrega</span>.</h2>
+      <p style="margin-top:1.25rem;color:rgba(245,245,245,.7);max-width:34rem;line-height:1.6;">Todo projeto passa por essas etapas. Aqui, você vê a nossa marca nascendo em cada uma delas.</p>
+    </div>
+    <div class="logobuild-inner" style="margin-top:4rem;">
+      <div class="logobuild-stage" data-anim="slide-left">
+        <div class="logobuild-stage-grid"></div>
+        <div class="logobuild-canvas">
+          <div class="logobuild-canvas-inner" id="logo-stage">
+            <div class="logo-layer" id="layer-0"><div class="fill" style="-webkit-mask-image:url('assets/logo/dayall-wordmark-cropped.png');mask-image:url('assets/logo/dayall-wordmark-cropped.png');-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;-webkit-mask-size:contain;mask-size:contain;background:repeating-linear-gradient(135deg,rgba(245,245,245,.55) 0 1.5px,transparent 1.5px 7px);filter:blur(.6px)"></div></div>
+            <div class="logo-layer" id="layer-1"><div class="fill" style="-webkit-mask-image:url('assets/logo/dayall-wordmark-cropped.png');mask-image:url('assets/logo/dayall-wordmark-cropped.png');-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;-webkit-mask-size:contain;mask-size:contain;background:linear-gradient(rgba(192,0,26,.85) 1px,transparent 1px) 0 0/14px 14px,linear-gradient(90deg,rgba(192,0,26,.85) 1px,transparent 1px) 0 0/14px 14px,rgba(192,0,26,.08)"></div></div>
+            <div class="logo-layer" id="layer-2"><div class="fill" style="-webkit-mask-image:url('assets/logo/dayall-wordmark-cropped.png');mask-image:url('assets/logo/dayall-wordmark-cropped.png');-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;-webkit-mask-size:contain;mask-size:contain;background:radial-gradient(circle,#c0001a 1.6px,transparent 2px) 0 0/10px 10px"></div></div>
+            <div class="logo-layer" id="layer-3"><div class="fill" style="-webkit-mask-image:url('assets/logo/dayall-wordmark-cropped.png');mask-image:url('assets/logo/dayall-wordmark-cropped.png');-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;-webkit-mask-size:contain;mask-size:contain;background:repeating-linear-gradient(45deg,#f5f5f5 0 1.5px,transparent 1.5px 6px),repeating-linear-gradient(-45deg,rgba(245,245,245,.6) 0 1px,transparent 1px 6px)"></div></div>
+            <div class="logo-layer" id="layer-4"><img src="assets/logo/dayall-wordmark-cropped.png" alt="Dayall"/></div>
+          </div>
+        </div>
+      </div>
+      <ol class="logobuild-phases" data-stagger="100">
+        <li class="phase-item" data-stagger-child data-anim="slide-right"><div class="phase-num">01</div><div><h3>Diagnóstico</h3><p>Entendemos seu negócio, público e objetivos.</p></div></li>
+        <li class="phase-item" data-stagger-child data-anim="slide-right"><div class="phase-num">02</div><div><h3>Estratégia</h3><p>Mapeamos a melhor solução em design, web e automação.</p></div></li>
+        <li class="phase-item" data-stagger-child data-anim="slide-right"><div class="phase-num">03</div><div><h3>Execução</h3><p>Construímos com qualidade, em ciclos curtos e transparentes.</p></div></li>
+        <li class="phase-item" data-stagger-child data-anim="slide-right"><div class="phase-num">04</div><div><h3>Refino</h3><p>Cada detalhe ajustado, do grid ao traço.</p></div></li>
+        <li class="phase-item" data-stagger-child data-anim="slide-right"><div class="phase-num">05</div><div><h3>Entrega</h3><p>Lançamos, medimos resultados e seguimos evoluindo.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO: MONITOR -->
+<section style="padding:6rem 1.5rem 5rem;">
+  <div class="monitor-bloco">
+    <div data-anim="fade-up">
+      <h2 class="secao-titulo">Agora <span class="serif red">no ar</span>.</h2>
+      <p style="margin-top:1rem;color:var(--fg70);max-width:28rem;line-height:1.6;">Sites e ferramentas que já entregamos.</p>
+      <a href="portfolio.html" class="btn-primary" data-magnetic style="margin-top:2rem;">Explorar portfólio
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+    </div>
+    <a href="portfolio.html" class="monitor" data-anim="fade-scale" aria-label="Ver portfólio">
+      <div class="monitor-tela">
+        <img src="assets/portfolio/dayallsys-cover.jpg" alt="Dayall Sys" loading="lazy" decoding="async">
+        <img src="assets/portfolio/cabeloshow-cover.jpg" alt="Cabelo Show" loading="lazy" decoding="async">
+        <img src="assets/portfolio/portariatruth-cover.jpg" alt="Portaria Truth" loading="lazy" decoding="async">
+        <img src="assets/portfolio/eventoscluba-cover.jpg" alt="Eventos Cluba" loading="lazy" decoding="async">
+        <img src="assets/portfolio/pdfall-cover.jpg" alt="PDFall" loading="lazy" decoding="async" style="object-fit:contain;background:#E5322D">
+        <span class="monitor-rotulo"></span>
+      </div>
+      <div class="monitor-pe"></div>
+    </a>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="blob cta-blob"></div>
+  <div class="cta-overlay"></div>
+  <div class="animated-grid" style="position:absolute;inset:0;opacity:.3;"></div>
+  <div class="cta-inner">
+    <h2 data-anim="blur-reveal">Pronto para transformar sua presença digital?</h2>
+    <p data-anim="fade-up" data-delay="200">Vamos conversar sobre o seu próximo projeto. Resposta rápida via WhatsApp.</p>
+    <div class="cta-btns" data-anim="fade-up" data-delay="350">
+      <a href="https://wa.me/5511950272722?text=Ol%C3%A1%20Dayall%2C%20quero%20transformar%20minha%20presen%C3%A7a%20digital" target="_blank" rel="noreferrer" class="btn-primary" data-magnetic style="font-size:1rem;padding:1rem 2rem;">
+        Falar agora no WhatsApp
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div data-anim="fade-up">
+      <div class="footer-logo"><img src="assets/logo/dayall-wordmark-cropped.png" alt="Dayall"/></div>
+      <p class="footer-desc">Agência digital especializada em websites, design e automações com IA.</p>
+    </div>
+    <div data-anim="fade-up" data-delay="100">
+      <p class="footer-heading">Navegação</p>
+      <div class="footer-links">
+        <a href="index.html">Início</a><a href="planos.html">Planos</a><a href="portfolio.html">Portfólio</a><a href="sobre.html">Sobre</a><a href="contato.html">Contato</a>
+      </div>
+    </div>
+    <div data-anim="fade-up" data-delay="200">
+      <p class="footer-heading">Contato</p>
+      <div class="footer-links">
+        <a href="mailto:vendas@dayall.com.br">vendas@dayall.com.br</a>
+        <a href="https://dayall.com.br">dayall.com.br</a>
+        <span style="color:rgba(245,245,245,.7)">Embu das Artes, SP</span>
+        <a href="https://instagram.com/dayallbr" target="_blank" rel="noreferrer">@dayallbr</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p id="footer-year"></p>
+    <p>Feito com precisão em Embu das Artes, SP.</p>
+  </div>
+</footer>
+
+<script src="assets/main.js?v=20261112b"></script>
+<script src="assets/motion.js?v=20261112b"></script>
+</body>
+</html>

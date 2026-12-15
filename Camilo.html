@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Club A — Preview navegável</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+/* ===========================================================
+   CLUB A — Sistema de design
+   Paleta: magenta + ciano sobre fundo noturno
+   Display: Bricolage Grotesque · Corpo: Inter
+   =========================================================== */
+
+:root {
+  /* Cores base */
+  --ink: #07060B;
+  --ink-2: #0C0A14;
+  --surface: #110E1A;
+  --surface-2: #16121F;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.16);
+
+  /* Acentos */
+  --magenta: #FF2D78;
+  --cyan: #22E6E6;
+  --gold: #E8C36B;
+  --grad: linear-gradient(100deg, var(--magenta), var(--cyan));
+  --grad-soft: linear-gradient(100deg, rgba(255,45,120,.18), rgba(34,230,230,.18));
+
+  /* Texto */
+  --text: #F4F1FB;
+  --muted: #A79FBA;
+  --muted-2: #6F6883;
+
+  /* Layout */
+  --maxw: 1200px;
+  --gutter: clamp(20px, 5vw, 64px);
+  --radius: 18px;
+  --radius-lg: 26px;
+
+  /* Tipografia */
+  --font-display: "Bricolage Grotesque", "Inter", sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  font-family: var(--font-body);
+  background: var(--ink);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+button { font: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+/* ---------- Atmosfera de fundo ---------- */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(70% 50% at 15% 0%, rgba(255,45,120,.16), transparent 60%),
+    radial-gradient(60% 50% at 90% 10%, rgba(34,230,230,.14), transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ---------- Utilitários ---------- */
+.wrap { max-width: var(--maxw); margin: 0 auto; padding-inline: var(--gutter); }
+.section { position: relative; z-index: 1; padding-block: clamp(72px, 10vw, 130px); }
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+.eyebrow::before {
+  content: "";
+  width: 26px; height: 2px;
+  background: var(--grad);
+}
+
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.02; font-weight: 700; letter-spacing: -0.02em; }
+
+.section-title {
+  font-size: clamp(2rem, 5.5vw, 3.6rem);
+  margin-top: 14px;
+  max-width: 16ch;
+}
+.section-title .glow {
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.lede { color: var(--muted); font-size: clamp(1rem, 1.4vw, 1.15rem); max-width: 56ch; }
+
+/* ---------- Botões ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 26px;
+  border-radius: 100px;
+  font-weight: 600;
+  font-size: 0.98rem;
+  transition: transform .3s var(--ease), box-shadow .3s var(--ease);
+  will-change: transform;
+}
+.btn svg { width: 19px; height: 19px; }
+.btn-primary {
+  background: var(--grad);
+  color: #0a0710;
+  box-shadow: 0 8px 30px rgba(255,45,120,.32);
+}
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 14px 44px rgba(255,45,120,.5); }
+.btn-ghost {
+  border: 1px solid var(--line-strong);
+  color: var(--text);
+  background: rgba(255,255,255,.02);
+}
+.btn-ghost:hover { transform: translateY(-3px); border-color: var(--cyan); box-shadow: 0 0 0 1px var(--cyan), 0 12px 30px rgba(34,230,230,.18); }
+
+/* ===========================================================
+   HEADER
+   =========================================================== */
+.site-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  transition: background .4s var(--ease), border-color .4s var(--ease), backdrop-filter .4s;
+  border-bottom: 1px solid transparent;
+}
+.site-header.scrolled {
+  background: rgba(7,6,11,.72);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border-bottom-color: var(--line);
+}
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 78px;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+}
+.brand img { height: 42px; width: auto; }
+.nav-links {
+  display: flex;
+  gap: 30px;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+.nav-links a {
+  position: relative;
+  color: var(--muted);
+  padding: 6px 0;
+  transition: color .25s;
+}
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 100%; height: 2px;
+  background: var(--grad);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .3s var(--ease);
+}
+.nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--text); }
+.nav-links a:hover::after, .nav-links a[aria-current="page"]::after { transform: scaleX(1); }
+.nav-cta { display: inline-flex; }
+.nav-actions { display: flex; align-items: center; gap: 18px; }
+
+.burger { display: none; width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 12px; border: 1px solid var(--line); }
+.burger span { display: block; width: 20px; height: 2px; background: var(--text); position: relative; transition: .3s; }
+.burger span::before, .burger span::after { content: ""; position: absolute; left: 0; width: 20px; height: 2px; background: var(--text); transition: .3s; }
+.burger span::before { top: -6px; }
+.burger span::after { top: 6px; }
+.burger.open span { background: transparent; }
+.burger.open span::before { top: 0; transform: rotate(45deg); }
+.burger.open span::after { top: 0; transform: rotate(-45deg); }
+
+.mobile-menu {
+  position: fixed;
+  inset: 78px 0 auto 0;
+  background: rgba(7,6,11,.96);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--line);
+  padding: 24px var(--gutter) 34px;
+  display: grid;
+  gap: 6px;
+  transform: translateY(-12px);
+  opacity: 0;
+  visibility: hidden;
+  transition: .3s var(--ease);
+  z-index: 49;
+}
+.mobile-menu.open { transform: translateY(0); opacity: 1; visibility: visible; }
+.mobile-menu a { padding: 14px 4px; font-size: 1.15rem; font-weight: 500; border-bottom: 1px solid var(--line); }
+.mobile-menu .btn { margin-top: 16px; justify-content: center; }
+
+/* ===========================================================
+   EQUALIZER (elemento-assinatura)
+   =========================================================== */
+.eq { display: inline-flex; align-items: flex-end; gap: 4px; height: 24px; }
+.eq span {
+  width: 4px; height: 100%;
+  background: var(--grad);
+  border-radius: 4px;
+  transform-origin: bottom;
+  animation: eq 1.1s var(--ease) infinite alternate;
+}
+.eq span:nth-child(1){ animation-delay: -.2s; }
+.eq span:nth-child(2){ animation-delay: -.5s; }
+.eq span:nth-child(3){ animation-delay: -.1s; }
+.eq span:nth-child(4){ animation-delay: -.7s; }
+.eq span:nth-child(5){ animation-delay: -.35s; }
+@keyframes eq { from { transform: scaleY(.25); } to { transform: scaleY(1); } }
+
+/* Divisor de seção em barras */
+.eq-divider { display: flex; align-items: flex-end; gap: 5px; height: 30px; justify-content: center; opacity: .5; }
+.eq-divider span { width: 5px; background: var(--grad); border-radius: 4px; transform-origin: bottom; animation: eq 1.4s var(--ease) infinite alternate; }
+
+/* ===========================================================
+   HERO
+   =========================================================== */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding-top: 78px;
+  overflow: hidden;
+}
+.hero-bg { position: absolute; inset: 0; z-index: 0; }
+.hero-bg img { width: 100%; height: 100%; object-fit: cover; opacity: .38; }
+.hero-bg::after {
+  content: "";
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, rgba(7,6,11,.55) 0%, rgba(7,6,11,.4) 40%, var(--ink) 96%),
+    radial-gradient(80% 80% at 70% 30%, transparent, rgba(7,6,11,.7));
+}
+.hero-inner { position: relative; z-index: 2; max-width: var(--maxw); margin: 0 auto; padding-inline: var(--gutter); width: 100%; }
+.hero h1 {
+  font-size: clamp(2.8rem, 8.5vw, 6.4rem);
+  letter-spacing: -0.03em;
+  max-width: 14ch;
+  margin: 22px 0 0;
+}
+.hero h1 .glow {
+  background: var(--grad);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero-sub { margin-top: 26px; font-size: clamp(1.05rem, 2vw, 1.4rem); color: var(--muted); max-width: 44ch; font-weight: 400; }
+.hero-actions { margin-top: 38px; display: flex; flex-wrap: wrap; gap: 14px; }
+.hero-eq { margin-top: 54px; height: 40px; gap: 6px; }
+.hero-eq span { width: 6px; }
+
+.scroll-hint {
+  position: absolute;
+  bottom: 28px; left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted-2);
+}
+.scroll-hint i { width: 1px; height: 38px; background: linear-gradient(var(--cyan), transparent); animation: drop 1.8s ease-in-out infinite; }
+@keyframes drop { 0%,100%{ opacity:.3; transform: scaleY(.6); } 50%{ opacity:1; transform: scaleY(1); } }
+
+/* ===========================================================
+   STATS
+   =========================================================== */
+.stats { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--ink-2); }
+.stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+.stat { padding: 48px 24px; text-align: center; position: relative; }
+.stat + .stat::before { content: ""; position: absolute; left: 0; top: 22%; height: 56%; width: 1px; background: var(--line); }
+.stat-num {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 6vw, 4.4rem);
+  font-weight: 800;
+  line-height: 1;
+  background: var(--grad);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.stat-label { margin-top: 12px; color: var(--muted); font-size: .92rem; letter-spacing: .03em; }
+
+/* ===========================================================
+   SOBRE
+   =========================================================== */
+.about-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(40px, 6vw, 90px); align-items: center; }
+.about-copy p { color: var(--muted); margin-top: 18px; }
+.about-copy p strong { color: var(--text); font-weight: 600; }
+.about-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.tag {
+  padding: 8px 16px; border-radius: 100px; font-size: .85rem; font-weight: 500;
+  border: 1px solid var(--line); background: rgba(255,255,255,.02); color: var(--muted);
+}
+.about-visual { position: relative; aspect-ratio: 4/5; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--line); }
+.about-visual img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+.about-visual:hover img { transform: scale(1.05); }
+.about-visual::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgba(7,6,11,.4)); }
+
+/* ===========================================================
+   AMBIENTES
+   =========================================================== */
+.rooms-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; flex-wrap: wrap; margin-bottom: 50px; }
+.rooms { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.room {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 28px;
+  border: 1px solid var(--line);
+  isolation: isolate;
+}
+.room img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .9s var(--ease); }
+.room::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(7,6,11,.1) 0%, rgba(7,6,11,.55) 55%, rgba(7,6,11,.92) 100%); }
+.room:hover img { transform: scale(1.07); }
+.room-cap { font-size: .78rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--cyan); }
+.room h3 { font-size: 1.7rem; margin-top: 8px; }
+.room p { color: var(--muted); margin-top: 8px; font-size: .95rem; }
+.room-pill { position: absolute; top: 20px; right: 20px; padding: 7px 14px; border-radius: 100px; font-size: .8rem; font-weight: 600; background: rgba(7,6,11,.6); backdrop-filter: blur(8px); border: 1px solid var(--line-strong); }
+
+/* ===========================================================
+   GALERIA (grid)
+   =========================================================== */
+.gallery-grid { columns: 4; column-gap: 14px; }
+.gallery-grid .g-item { break-inside: avoid; margin-bottom: 14px; border-radius: 14px; overflow: hidden; position: relative; cursor: pointer; border: 1px solid var(--line); }
+.gallery-grid .g-item img { width: 100%; transition: transform .6s var(--ease), filter .4s; filter: saturate(.92); }
+.gallery-grid .g-item::after { content: ""; position: absolute; inset: 0; background: var(--grad-soft); opacity: 0; transition: opacity .35s; }
+.gallery-grid .g-item:hover img { transform: scale(1.06); filter: saturate(1.15); }
+.gallery-grid .g-item:hover::after { opacity: 1; }
+
+/* ===========================================================
+   INFRAESTRUTURA
+   =========================================================== */
+.infra-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.infra-card {
+  padding: 28px 24px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  transition: transform .35s var(--ease), border-color .35s, background .35s;
+}
+.infra-card:hover { transform: translateY(-5px); border-color: var(--line-strong); background: var(--surface-2); }
+.infra-ico {
+  width: 46px; height: 46px; border-radius: 13px;
+  display: grid; place-items: center; margin-bottom: 18px;
+  background: var(--grad-soft); border: 1px solid var(--line-strong);
+}
+.infra-ico svg { width: 22px; height: 22px; stroke: var(--cyan); }
+.infra-card h4 { font-family: var(--font-display); font-size: 1.12rem; font-weight: 600; }
+.infra-card p { color: var(--muted); font-size: .9rem; margin-top: 6px; }
+
+/* ===========================================================
+   TIPOS DE EVENTO
+   =========================================================== */
+.events-band { background: var(--ink-2); border-block: 1px solid var(--line); }
+.event-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 46px; }
+.event-item {
+  display: flex; align-items: center; gap: 16px;
+  padding: 22px 24px; border-radius: var(--radius);
+  border: 1px solid var(--line); background: var(--surface);
+  transition: transform .3s var(--ease), border-color .3s;
+}
+.event-item:hover { transform: translateX(6px); border-color: var(--magenta); }
+.event-num { font-family: var(--font-display); font-size: 1.1rem; color: var(--muted-2); font-weight: 700; min-width: 34px; }
+.event-name { font-weight: 600; font-size: 1.05rem; }
+
+/* ===========================================================
+   CTA FINAL / CONTATO
+   =========================================================== */
+.contact-card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  background:
+    radial-gradient(90% 120% at 0% 0%, rgba(255,45,120,.16), transparent 55%),
+    radial-gradient(90% 120% at 100% 100%, rgba(34,230,230,.16), transparent 55%),
+    var(--surface);
+  padding: clamp(40px, 6vw, 72px);
+}
+.contact-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(34px, 5vw, 70px); align-items: center; }
+.contact-card h2 { font-size: clamp(2rem, 5vw, 3.4rem); }
+.contact-card .lede { margin-top: 18px; }
+.contact-actions { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 14px; }
+.contact-info { display: grid; gap: 18px; }
+.info-row { display: flex; gap: 16px; align-items: flex-start; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+.info-row:last-child { border-bottom: none; }
+.info-ico { width: 42px; height: 42px; flex-shrink: 0; border-radius: 12px; display: grid; place-items: center; background: var(--grad-soft); border: 1px solid var(--line-strong); }
+.info-ico svg { width: 20px; height: 20px; stroke: var(--cyan); }
+.info-row .label { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted-2); }
+.info-row .value { font-weight: 500; margin-top: 3px; }
+
+/* ===========================================================
+   FOOTER
+   =========================================================== */
+.site-footer { border-top: 1px solid var(--line); background: var(--ink-2); position: relative; z-index: 1; }
+.footer-top { display: flex; justify-content: space-between; gap: 40px; flex-wrap: wrap; padding-block: 56px; }
+.footer-brand img { height: 46px; }
+.footer-brand p { color: var(--muted); margin-top: 16px; max-width: 34ch; font-size: .92rem; }
+.footer-nav { display: flex; gap: 60px; flex-wrap: wrap; }
+.footer-col h5 { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted-2); margin-bottom: 16px; }
+.footer-col a, .footer-col p { display: block; color: var(--muted); padding: 5px 0; font-size: .94rem; transition: color .25s; }
+.footer-col a:hover { color: var(--cyan); }
+.footer-bottom { border-top: 1px solid var(--line); padding-block: 24px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: var(--muted-2); font-size: .85rem; }
+
+/* ===========================================================
+   PÁGINA: HUB DE FOTOS (álbuns)
+   =========================================================== */
+.page-hero { padding: 150px 0 60px; text-align: center; position: relative; z-index: 1; }
+.page-hero h1 { font-size: clamp(2.6rem, 7vw, 5rem); }
+.page-hero h1 .glow { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.page-hero .lede { margin: 22px auto 0; text-align: center; }
+
+.albums { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.album {
+  position: relative; border-radius: var(--radius-lg); overflow: hidden;
+  min-height: 460px; display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 36px; border: 1px solid var(--line); isolation: isolate;
+}
+.album img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .9s var(--ease); }
+.album::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(7,6,11,.15), rgba(7,6,11,.9)); }
+.album:hover img { transform: scale(1.06); }
+.album-date { font-size: .82rem; letter-spacing: .1em; color: var(--cyan); font-weight: 600; }
+.album h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 10px 0 6px; }
+.album p { color: var(--muted); }
+.album .arrow { margin-top: 22px; display: inline-flex; align-items: center; gap: 10px; font-weight: 600; color: var(--text); }
+.album .arrow svg { width: 20px; height: 20px; transition: transform .3s var(--ease); }
+.album:hover .arrow svg { transform: translateX(6px); }
+
+/* ===========================================================
+   LIGHTBOX
+   =========================================================== */
+.lightbox {
+  position: fixed; inset: 0; z-index: 100;
+  background: rgba(5,4,9,.94);
+  backdrop-filter: blur(10px);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; visibility: hidden; transition: opacity .3s;
+  padding: 30px;
+}
+.lightbox.open { opacity: 1; visibility: visible; }
+.lightbox img { max-width: 92vw; max-height: 86vh; border-radius: 12px; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+.lb-btn {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 54px; height: 54px; border-radius: 50%;
+  background: rgba(255,255,255,.06); border: 1px solid var(--line-strong);
+  display: grid; place-items: center; transition: background .25s, border-color .25s;
+}
+.lb-btn:hover { background: rgba(255,255,255,.12); border-color: var(--cyan); }
+.lb-btn svg { width: 24px; height: 24px; stroke: var(--text); }
+.lb-prev { left: 22px; } .lb-next { right: 22px; }
+.lb-close { top: 22px; right: 22px; transform: none; }
+.lb-count { position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); color: var(--muted); font-size: .9rem; letter-spacing: .05em; }
+
+/* ===========================================================
+   REVEAL (scroll)
+   =========================================================== */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+.reveal.in { opacity: 1; transform: none; }
+.reveal[data-delay="1"] { transition-delay: .08s; }
+.reveal[data-delay="2"] { transition-delay: .16s; }
+.reveal[data-delay="3"] { transition-delay: .24s; }
+
+/* ===========================================================
+   WHATSAPP FLUTUANTE
+   =========================================================== */
+.wa-float {
+  position: fixed; right: 22px; bottom: 22px; z-index: 60;
+  width: 58px; height: 58px; border-radius: 50%;
+  background: var(--grad);
+  display: grid; place-items: center;
+  box-shadow: 0 10px 30px rgba(255,45,120,.4);
+  transition: transform .3s var(--ease);
+  animation: pulse 2.6s ease-in-out infinite;
+}
+.wa-float:hover { transform: scale(1.08); }
+.wa-float svg { width: 30px; height: 30px; fill: #0a0710; }
+@keyframes pulse { 0%,100%{ box-shadow: 0 10px 30px rgba(255,45,120,.4); } 50%{ box-shadow: 0 10px 44px rgba(34,230,230,.5); } }
+
+/* ===========================================================
+   RESPONSIVO
+   =========================================================== */
+@media (max-width: 1024px) {
+  .gallery-grid { columns: 3; }
+  .infra-grid { grid-template-columns: repeat(2, 1fr); }
+  .rooms { grid-template-columns: 1fr; }
+  .room { min-height: 300px; }
+  .about-grid { grid-template-columns: 1fr; }
+  .about-visual { aspect-ratio: 16/10; max-height: 420px; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .event-list { grid-template-columns: 1fr 1fr; }
+  .albums { grid-template-columns: 1fr; }
+}
+@media (max-width: 680px) {
+  .nav-links, .nav-cta { display: none; }
+  .burger { display: flex; }
+  .stats-grid { grid-template-columns: 1fr; }
+  .stat + .stat::before { display: none; }
+  .stat { border-top: 1px solid var(--line); }
+  .stats-grid .stat:first-child { border-top: none; }
+  .gallery-grid { columns: 2; column-gap: 10px; }
+  .gallery-grid .g-item { margin-bottom: 10px; }
+  .infra-grid { grid-template-columns: 1fr; }
+  .event-list { grid-template-columns: 1fr; }
+  .footer-nav { gap: 36px; }
+  .lb-prev { left: 10px; } .lb-next { right: 10px; }
+  .lb-btn { width: 46px; height: 46px; }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+
+
+.route{display:none}
+.route.active{display:block;animation:fadeRoute .5s var(--ease)}
+@keyframes fadeRoute{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+</style>
+</head>
+<body>
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="#home"><img src="https://eventos.cluba.com.br/wp-content/uploads/2024/10/CLUB_A_LOGO_BRANCO_SEM_FUNDO.png" alt="Club A" /></a>
+    <ul class="nav-links">
+      <li><a href="#home" aria-current="page">Home</a></li>
+      <li><a href="#fotos">Fotos</a></li>
+      <li><a href="#carnatrance">Carnatrance</a></li>
+      <li><a href="#high-lab">High Lab</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a class="btn btn-primary nav-cta" href="https://wa.me/5511983514444?text=Ol%C3%A1.%20Eu%20gostaria%20de%20um%20or%C3%A7amento%20para%20alugar%20o%20Club%20A%20para%20um%20evento" target="_blank" rel="noopener">Solicite um orçamento</a>
+      <button class="burger" aria-label="Abrir menu" aria-expanded="false"><span></span></button>
+    </div>
+  </nav>
+  <div class="mobile-menu">
+    <a href="#home">Home</a>
+    <a href="#fotos">Fotos</a>
+    <a href="#carnatrance">Carnatrance</a>
+    <a href="#high-lab">High Lab</a>
+    <a class="btn btn-primary" href="https://wa.me/5511983514444?text=Ol%C3%A1.%20Eu%20gostaria%20de%20um%20or%C3%A7amento%20para%20alugar%20o%20Club%20A%20para%20um%20evento" target="_blank" rel="noopener">Solicite um orçamento</a>
+  </div>
+</header>
+<main>
+  <div class="route" id="route-home">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <img src="https://eventos.cluba.com.br/wp-content/uploads/2025/03/4-scaled.jpg" alt="Pista lotada durante um evento no Club A" fetchpriority="high" />
+  </div>
+  <div class="hero-inner">
+    <span class="eyebrow">Moema · São Paulo · desde 1989</span>
+    <h1>O palco perfeito para o <span class="glow">seu próximo evento</span>.</h1>
+    <p class="hero-sub">Três ambientes, estrutura completa de som e luz e capacidade para até 2.000 pessoas no coração de São Paulo.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="https://wa.me/5511983514444?text=Ol%C3%A1.%20Eu%20gostaria%20de%20um%20or%C3%A7amento%20para%20alugar%20o%20Club%20A%20para%20um%20evento" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.82 9.82 0 001.601 5.317l-.999 3.648 3.896-.864z"/></svg>
+        Solicite um orçamento
+      </a>
+      <a class="btn btn-ghost" href="#ambientes">Conheça os ambientes</a>
+    </div>
+    <div class="eq hero-eq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true"><span>Role</span><i></i></div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="stats-grid">
+    <div class="stat reveal">
+      <div class="stat-num" data-count="36">36</div>
+      <div class="stat-label">Anos de história desde 1989</div>
+    </div>
+    <div class="stat reveal" data-delay="1">
+      <div class="stat-num" data-count="3" data-prefix="+" data-suffix=" Mi">+3 Mi</div>
+      <div class="stat-label">Pessoas já se divertiram aqui</div>
+    </div>
+    <div class="stat reveal" data-delay="2">
+      <div class="stat-num" data-count="2000">2.000</div>
+      <div class="stat-label">Pessoas por evento</div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section class="section" id="sobre">
+  <div class="wrap about-grid">
+    <div class="about-copy">
+      <span class="eyebrow reveal">Somos o Club A</span>
+      <h2 class="section-title reveal" data-delay="1">As melhores festas de São Paulo <span class="glow">acontecem aqui</span>.</h2>
+      <p class="reveal" data-delay="1">Desde 1989, mais de <strong>3 milhões de pessoas</strong> passaram pelos nossos três ambientes. São milhares de histórias, festas inesquecíveis e produções que marcaram a noite paulistana.</p>
+      <p class="reveal" data-delay="2">Recebemos de tudo: <strong>casamentos, formaturas, festas universitárias, eventos corporativos, LGBT+</strong> e as maiores noites de música eletrônica, com artistas do mundo inteiro tocando no nosso main floor de acústica perfeita.</p>
+      <p class="reveal" data-delay="2">Nossa <strong>Open Air</strong> com jardins e iluminação cênica dá um toque de magia ao ambiente, somada à estrutura completa de som, luz, painéis de LED e gerador próprio.</p>
+      <div class="about-tags reveal" data-delay="3">
+        <span class="tag">Open Air com jardins</span>
+        <span class="tag">Painéis de LED</span>
+        <span class="tag">Gerador próprio</span>
+        <span class="tag">Acústica de main floor</span>
+      </div>
+    </div>
+    <div class="about-visual reveal" data-delay="1">
+      <img src="https://eventos.cluba.com.br/wp-content/uploads/2025/03/208-scaled.jpg" alt="Ambiente do Club A iluminado durante um evento" loading="lazy" />
+    </div>
+  </div>
+</section>
+
+<!-- AMBIENTES -->
+<section class="section" id="ambientes">
+  <div class="wrap">
+    <div class="rooms-head">
+      <div>
+        <span class="eyebrow reveal">Três ambientes</span>
+        <h2 class="section-title reveal" data-delay="1">Um espaço que <span class="glow">se transforma</span> com a sua festa.</h2>
+      </div>
+      <div class="eq-divider reveal" data-delay="1" aria-hidden="true"><span style="height:60%"></span><span style="height:100%"></span><span style="height:40%"></span><span style="height:80%"></span><span style="height:55%"></span></div>
+    </div>
+    <div class="rooms">
+      <article class="room reveal">
+        <span class="room-pill">800 pessoas</span>
+        <img src="https://eventos.cluba.com.br/wp-content/uploads/2025/03/255-scaled.jpg" alt="Pista interna do Club A" loading="lazy" />
+        <span class="room-cap">Main Floor</span>
+        <h3>Pista Interna</h3>
+        <p>Som, iluminação e painel de LED com acústica pensada para grandes line-ups.</p>
+      </article>
+      <article class="room reveal" data-delay="1">
+        <span class="room-pill">800 pessoas</span>
+        <img src="https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-043-scaled.jpg" alt="Pista externa Open Air do Club A" loading="lazy" />
+        <span class="room-cap">Open Air</span>
+        <h3>Pista Externa</h3>
+        <p>Jardins e iluminação cênica ao ar livre, com a mesma estrutura de som e LED.</p>
+      </article>
+      <article class="room reveal" data-delay="2">
+        <span class="room-pill">300 pessoas</span>
+        <img src="https://eventos.cluba.com.br/wp-content/uploads/2025/03/567-scaled.jpg" alt="Mezanino do Club A com bar fixo" loading="lazy" />
+        <span class="room-cap">Lounge</span>
+        <h3>Mezanino</h3>
+        <p>Vista privilegiada da pista e bar fixo para receber convidados com conforto.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIA -->
+<section class="section" id="galeria">
+  <div class="wrap">
+    <div class="rooms-head">
+      <div>
+        <span class="eyebrow reveal">Galeria</span>
+        <h2 class="section-title reveal" data-delay="1">A energia das <span class="glow">noites no Club A</span>.</h2>
+      </div>
+      <a class="btn btn-ghost reveal" data-delay="1" href="#fotos">Ver todos os álbuns</a>
+    </div>
+    <div class="gallery-grid reveal" data-delay="1">
+      <div class="g-item"><img src="https://eventos.cluba.com.br/wp-content/uploads/2024/10/1.png" alt="Club A — foto 1" loading="lazy" /></div>
+      <div class="g-item"><img src="https://eventos.cluba.com.br/wp-content/uploads/2024/10/2.png" alt="Club A — foto 2" loading="lazy" /></div>
+      <div class="g-item"><img src="https://eventos.cluba.com.br/wp-content/uploads/2024/10/3.png" alt="Club A — foto 3" loading="lazy" /></div>
+      <div class="g-item"><img src="https://eventos.cluba.com.br/wp-content/uploads/2024/10/4.png" alt="Club A — foto 4" loading="lazy" /></div>
+      <div class="g-item"><img src="https://eventos.cluba.com.br/wp-content/uploads/2024/10/5.png" alt="Club A — foto 5" loading="lazy" /></div>
+      <div class="g-item"><img src="https://eventos.cluba.com.br/wp-content/uploads/2024/10/6.png" alt="Club A — foto 6" loading="lazy" /></div>
+      <div class="g-item"><img src="https://eventos.cluba.com.br/wp-content/uploads/2024/10/7.png" alt="Club A — foto 7" loading="lazy" /></div>
+      <div class="g-item"><img src="https://eventos.cluba.com.br/wp-content/uploads/2024/10/8.png" alt="Club A — foto 8" loading="lazy" /></div>
+      <div class="g-item"><img src="https://eventos.cluba.com.br/wp-content/uploads/2024/10/9.png" alt="Club A — foto 9" loading="lazy" /></div>
+      <div class="g-item"><img src="https://eventos.cluba.com.br/wp-content/uploads/2024/10/10.png" alt="Club A — foto 10" loading="lazy" /></div>
+      <div class="g-item"><img src="https://eventos.cluba.com.br/wp-content/uploads/2024/10/11.png" alt="Club A — foto 11" loading="lazy" /></div>
+      <div class="g-item"><img src="https://eventos.cluba.com.br/wp-content/uploads/2024/10/12.png" alt="Club A — foto 12" loading="lazy" /></div>
+      <div class="g-item"><img src="https://eventos.cluba.com.br/wp-content/uploads/2024/10/13.png" alt="Club A — foto 13" loading="lazy" /></div>
+      <div class="g-item"><img src="https://eventos.cluba.com.br/wp-content/uploads/2024/10/14.png" alt="Club A — foto 14" loading="lazy" /></div>
+      <div class="g-item"><img src="https://eventos.cluba.com.br/wp-content/uploads/2024/10/15.png" alt="Club A — foto 15" loading="lazy" /></div>
+      <div class="g-item"><img src="https://eventos.cluba.com.br/wp-content/uploads/2024/10/16.png" alt="Club A — foto 16" loading="lazy" /></div>
+    </div>
+  </div>
+</section>
+
+<!-- INFRAESTRUTURA -->
+<section class="section" id="infraestrutura">
+  <div class="wrap">
+    <span class="eyebrow reveal">Infraestrutura</span>
+    <h2 class="section-title reveal" data-delay="1">Tudo pronto para a sua <span class="glow">produção</span>.</h2>
+    <div class="infra-grid" style="margin-top:50px">
+      <div class="infra-card reveal">
+        <div class="infra-ico"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M8 4v6"/></svg></div>
+        <h4>Bilheteria</h4>
+        <p>Até 10 atendimentos simultâneos para agilizar a entrada.</p>
+      </div>
+      <div class="infra-card reveal" data-delay="1">
+        <div class="infra-ico"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h6M9 11h6M12 15v3"/></svg></div>
+        <h4>Guarda-volumes</h4>
+        <p>Capacidade para até 180 lugares com segurança.</p>
+      </div>
+      <div class="infra-card reveal" data-delay="2">
+        <div class="infra-ico"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8a4 4 0 018 0v13M16 21v-7a3 3 0 016 0v7"/><path d="M2 21h20"/></svg></div>
+        <h4>Banheiros amplos</h4>
+        <p>Masculino (5 cabines, 11 mictórios) e feminino (10 cabines).</p>
+      </div>
+      <div class="infra-card reveal" data-delay="3">
+        <div class="infra-ico"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg></div>
+        <h4>Pista Externa</h4>
+        <p>Até 800 pessoas, com som, iluminação e painel de LED.</p>
+      </div>
+      <div class="infra-card reveal">
+        <div class="infra-ico"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 8h.01M11 8h.01M7 12h.01M11 12h.01M15 8v8"/></svg></div>
+        <h4>Pista Interna</h4>
+        <p>Até 800 pessoas, com som, iluminação e painel de LED.</p>
+      </div>
+      <div class="infra-card reveal" data-delay="1">
+        <div class="infra-ico"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l9-6 9 6v12"/><path d="M3 13h18M9 21v-6h6v6"/></svg></div>
+        <h4>Mezanino</h4>
+        <p>300 pessoas com bar fixo e vista para a pista.</p>
+      </div>
+      <div class="infra-card reveal" data-delay="2">
+        <div class="infra-ico"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v8M9 5l3-3 3 3"/><path d="M5 21c0-4 3-7 7-7s7 3 7 7"/></svg></div>
+        <h4>Fumódromo</h4>
+        <p>Área dedicada com capacidade para até 300 pessoas.</p>
+      </div>
+      <div class="infra-card reveal" data-delay="3">
+        <div class="infra-ico"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/><path d="M18 4l2 2-2 2"/></svg></div>
+        <h4>Camarim</h4>
+        <p>Pronto para receber artistas e convidados especiais.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIPOS DE EVENTO -->
+<section class="section events-band" id="eventos">
+  <div class="wrap">
+    <span class="eyebrow reveal">Tipos de evento</span>
+    <h2 class="section-title reveal" data-delay="1">Cada celebração ganha <span class="glow">o seu palco</span>.</h2>
+    <div class="event-list">
+      <div class="event-item reveal"><span class="event-num">01</span><span class="event-name">Casamentos</span></div>
+      <div class="event-item reveal" data-delay="1"><span class="event-num">02</span><span class="event-name">Festas Universitárias</span></div>
+      <div class="event-item reveal" data-delay="2"><span class="event-num">03</span><span class="event-name">Eventos Corporativos</span></div>
+      <div class="event-item reveal"><span class="event-num">04</span><span class="event-name">Palestras</span></div>
+      <div class="event-item reveal" data-delay="1"><span class="event-num">05</span><span class="event-name">Coletivas de Imprensa</span></div>
+      <div class="event-item reveal" data-delay="2"><span class="event-num">06</span><span class="event-name">Lançamentos e Gravações</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="section" id="contato">
+  <div class="wrap">
+    <div class="contact-card reveal">
+      <div class="contact-grid">
+        <div>
+          <span class="eyebrow">Reserve sua data</span>
+          <h2>Faça o seu evento <span class="glow">no Club A</span>.</h2>
+          <p class="lede">Conte para a gente o que você imagina e receba um orçamento sob medida pelo WhatsApp. Levamos a sua diversão a sério.</p>
+          <div class="contact-actions">
+            <a class="btn btn-primary" href="https://wa.me/5511983514444?text=Ol%C3%A1.%20Eu%20gostaria%20de%20um%20or%C3%A7amento%20para%20alugar%20o%20Club%20A%20para%20um%20evento" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.82 9.82 0 001.601 5.317l-.999 3.648 3.896-.864z"/></svg>
+              Chamar no WhatsApp
+            </a>
+            <a class="btn btn-ghost" href="tel:+5511983514444">+55 11 98351-4444</a>
+          </div>
+        </div>
+        <div class="contact-info">
+          <div class="info-row">
+            <div class="info-ico"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.5-7-11a7 7 0 0114 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+            <div><div class="label">Endereço</div><div class="value">Alameda dos Aicás, 1642 — Indianópolis, São Paulo / SP, 04086-003</div></div>
+          </div>
+          <div class="info-row">
+            <div class="info-ico"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+            <div><div class="label">Telefone / WhatsApp</div><div class="value">+55 11 98351-4444</div></div>
+          </div>
+          <div class="info-row">
+            <div class="info-ico"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+            <div><div class="label">Atendimento</div><div class="value">Orçamentos e visitas mediante agendamento</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAPA -->
+<section style="position:relative;z-index:1;">
+  <iframe
+    title="Localização do Club A no mapa"
+    src="https://maps.google.com/maps?q=Alameda%20dos%20Aica%CC%81s%201642%20Indiano%CC%81polis%20Sao%20Paulo&t=&z=15&ie=UTF8&iwloc=&output=embed"
+    width="100%" height="420" style="border:0;display:block;filter:grayscale(.3) invert(.9) hue-rotate(180deg) contrast(.9);" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</section>
+
+<!-- FOOTER -->
+</div>
+  <div class="route" id="route-fotos">
+
+<section class="page-hero">
+  <div class="wrap">
+    <span class="eyebrow reveal" style="justify-content:center">Galeria de eventos</span>
+    <h1 class="reveal" data-delay="1">Reviva as <span class="glow">noites no Club A</span>.</h1>
+    <p class="lede reveal" data-delay="1">Cada evento deixa uma história. Explore os álbuns e sinta a energia das nossas pistas.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:30px">
+  <div class="wrap">
+    <div class="albums">
+      <a class="album reveal" href="#carnatrance">
+        <img src="https://eventos.cluba.com.br/wp-content/uploads/2025/03/4-scaled.jpg" alt="Carnatrance no Club A" loading="lazy" />
+        <span class="album-date">01/03/2025</span>
+        <h2>Carnatrance</h2>
+        <p>O carnaval mais eletrônico de São Paulo.</p>
+        <span class="arrow">Ver fotos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="album reveal" data-delay="1" href="#high-lab">
+        <img src="https://eventos.cluba.com.br/wp-content/uploads/2025/03/208-scaled.jpg" alt="High Lab no Club A" loading="lazy" />
+        <span class="album-date">03/03/2025</span>
+        <h2>High Lab</h2>
+        <p>Uma viagem de som, luz e gente boa.</p>
+        <span class="arrow">Ver fotos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+</div>
+  <div class="route" id="route-carnatrance">
+<section class="page-hero">
+  <div class="wrap">
+    <span class="eyebrow reveal" style="justify-content:center">Carnatrance · 01/03/2025</span>
+    <h1 class="reveal" data-delay="1">O carnaval que <span class="glow">vibra em eletrônica</span>.</h1>
+    <p class="lede reveal" data-delay="1">Reviva cada momento da pista. Toque em qualquer foto para ampliar.</p>
+  </div>
+</section>
+<section class="section" style="padding-top:20px">
+  <div class="wrap">
+    <div class="gallery-grid reveal" data-gallery="carna"></div>
+  </div>
+</section>
+<section class="section" style="padding-top:0">
+  <div class="wrap" style="text-align:center">
+    <a class="btn btn-primary" href="https://wa.me/5511983514444?text=Ol%C3%A1.%20Eu%20gostaria%20de%20um%20or%C3%A7amento%20para%20alugar%20o%20Club%20A%20para%20um%20evento" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.82 9.82 0 001.601 5.317l-.999 3.648 3.896-.864z"/></svg> Quero um evento assim</a>
+  </div>
+</section>
+</div>
+  <div class="route" id="route-high-lab">
+<section class="page-hero">
+  <div class="wrap">
+    <span class="eyebrow reveal" style="justify-content:center">High Lab · 03/03/2025</span>
+    <h1 class="reveal" data-delay="1">Uma viagem de <span class="glow">som e luz</span>.</h1>
+    <p class="lede reveal" data-delay="1">A energia da noite registrada quadro a quadro. Toque para ampliar.</p>
+  </div>
+</section>
+<section class="section" style="padding-top:20px">
+  <div class="wrap">
+    <div class="gallery-grid reveal" data-gallery="high"></div>
+  </div>
+</section>
+<section class="section" style="padding-top:0">
+  <div class="wrap" style="text-align:center">
+    <a class="btn btn-primary" href="https://wa.me/5511983514444?text=Ol%C3%A1.%20Eu%20gostaria%20de%20um%20or%C3%A7amento%20para%20alugar%20o%20Club%20A%20para%20um%20evento" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.82 9.82 0 001.601 5.317l-.999 3.648 3.896-.864z"/></svg> Quero um evento assim</a>
+  </div>
+</section>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-top">
+    <div class="footer-brand">
+      <img src="https://eventos.cluba.com.br/wp-content/uploads/2024/10/CLUB_A_LOGO_BRANCO_SEM_FUNDO.png" alt="Club A" />
+      <p>Desde 1989, o seu clubinho em Moema. O espaço perfeito para celebrar no coração de São Paulo.</p>
+    </div>
+    <div class="footer-nav">
+      <div class="footer-col">
+        <h5>Navegação</h5>
+        <a href="#home">Home</a>
+        <a href="#fotos">Fotos</a>
+        <a href="#carnatrance">Carnatrance</a>
+        <a href="#high-lab">High Lab</a>
+      </div>
+      <div class="footer-col">
+        <h5>Contato</h5>
+        <a href="tel:+5511983514444">+55 11 98351-4444</a>
+        <a href="https://wa.me/5511983514444" target="_blank" rel="noopener">WhatsApp</a>
+        <p>Alameda dos Aicás, 1642<br/>Indianópolis — São Paulo / SP</p>
+      </div>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© 2026 Club A. Todos os direitos reservados.</span>
+    <span>O seu clubinho desde 1989.</span>
+  </div>
+</footer>
+<a class="wa-float" href="https://wa.me/5511983514444?text=Ol%C3%A1.%20Eu%20gostaria%20de%20um%20or%C3%A7amento%20para%20alugar%20o%20Club%20A%20para%20um%20evento" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.82 9.82 0 001.601 5.317l-.999 3.648 3.896-.864z"/></svg></a>
+<script>
+window.CARNA_IMAGES = [
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-003-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-023-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-037-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-042-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-043-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-004-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-018-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-024-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-038-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-010-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-019-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-030-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-044-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-005-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-011-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-025-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-039-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-045-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-006-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-012-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-026-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-031-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-007-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-032-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-033-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-046-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-047-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-008-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-014-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-028-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-034-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-009-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-015-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-020-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-029-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-040-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-001-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-021-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-035-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-041-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-002-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-016-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-017-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-022-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-049-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-053-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-074-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-085-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-101-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-054-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-064-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-075-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-090-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-096-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-065-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-076-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-080-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-086-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-091-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-097-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-102-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-055-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-070-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-087-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-098-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-103-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-060-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-066-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-077-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-081-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-050-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-056-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-071-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-088-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-092-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-104-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-061-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-067-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-078-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-082-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-051-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-057-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-068-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-072-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-089-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-093-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-058-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-062-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-079-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-083-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-094-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-048-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-052-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-069-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-073-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-084-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-100-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-063-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/carnatrance2025-095-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/1-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/2-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/3-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/4-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/5-scaled.jpg"
+];
+window.HIGH_IMAGES  = [
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/127-2-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/200-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/201-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/202-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/202-2-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/204-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/205-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/206-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/208-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/276-2-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/203-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/207-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/255-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/256-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/257-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/258-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/259-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/567-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/570-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/571-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/572-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/574-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/575-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/581-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/614-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/616-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/239-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/240-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/243-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/245-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/276-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/281-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/284-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/285-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/286-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/328-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/329-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/534-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/568-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/576-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/577-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/617-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/623-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/624-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/673-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/130-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/132-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/133-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/155-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/211-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/241-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/242-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/244-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/246-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/502-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/503-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/573-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/619-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/622-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/685-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/741-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/745-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/764-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/131-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/134-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/282-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/283-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/322-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/324-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/327-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/330-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/331-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/332-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/411-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/431-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/438-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/505-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/569-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/602-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/613-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/615-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/744-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/761-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/064-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/128-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/176-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/178-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/277-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/325-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/409-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/413-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/439-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/447-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/463-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/464-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/469-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/508-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/509-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/618-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/620-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/671-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/740-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/742-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/743-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/762-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/058-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/126-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/196-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/223-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/237-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/238-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/326-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/412-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/414-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/418-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/419-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/436-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/453-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/455-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/456-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/471-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/499-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/538-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/539-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/540-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/610-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/611-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/612-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/763-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/766-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/280-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/293-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/301-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/320-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/321-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/323-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/410-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/421-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/441-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/442-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/468-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/477-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/500-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/507-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/548-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/549-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/550-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/551-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/552-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/553-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/554-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/555-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/556-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/557-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/558-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/621-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/759-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/765-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/771-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/069-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/070-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/127-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/232-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/234-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/294-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/296-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/297-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/300-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/303-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/304-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/305-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/307-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/309-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/312-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/416-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/417-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/422-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/423-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/480-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/492-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/537-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/541-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/542-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/543-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/544-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/545-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/546-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/547-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/768-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/769-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/770-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/063-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/179-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/187-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/220-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/221-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/222-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/224-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/225-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/226-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/227-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/228-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/235-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/236-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/278-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/279-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/736-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/755-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/756-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/757-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/758-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/760-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/767-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/811-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/816-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/820-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/061-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/062-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/066-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/067-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/068-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/081-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/138-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/168-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/172-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/189-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/735-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/737-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/738-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/739-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/746-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/747-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/748-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/749-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/750-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/751-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/752-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/753-scaled.jpg",
+  "https://eventos.cluba.com.br/wp-content/uploads/2025/03/754-scaled.jpg"
+];
+</script>
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var header = document.querySelector(".site-header");
+  function onScroll(){ if(header) header.classList.toggle("scrolled", window.scrollY>40); }
+  onScroll(); window.addEventListener("scroll", onScroll, {passive:true});
+
+  // Menu mobile
+  var burger=document.querySelector(".burger"), mm=document.querySelector(".mobile-menu");
+  if(burger&&mm){
+    function tg(f){var o=f!=null?f:!burger.classList.contains("open");burger.classList.toggle("open",o);mm.classList.toggle("open",o);document.body.style.overflow=o?"hidden":"";}
+    burger.addEventListener("click",function(){tg();});
+    mm.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){tg(false);});});
+  }
+
+  function proxy(url){ return "https://images.weserv.nl/?url=ssl:"+url.replace(/^https?:\/\//,""); }
+
+  // Render galeria sob demanda
+  var rendered={};
+  function renderGallery(grid){
+    var key=grid.getAttribute("data-gallery");
+    if(rendered[key]) return;
+    var arr = key==="carna"?window.CARNA_IMAGES:window.HIGH_IMAGES;
+    var frag=document.createDocumentFragment();
+    arr.forEach(function(url,i){
+      var d=document.createElement("div"); d.className="g-item";
+      var im=document.createElement("img"); im.src=proxy(url); im.loading="lazy"; im.decoding="async"; im.alt="Club A — foto "+(i+1);
+      d.appendChild(im); frag.appendChild(d);
+    });
+    grid.appendChild(frag); rendered[key]=true;
+  }
+
+  // Lightbox (delegado, por grid ativa)
+  var lb=document.createElement("div"); lb.className="lightbox"; lb.setAttribute("role","dialog"); lb.setAttribute("aria-modal","true");
+  lb.innerHTML='<button class="lb-btn lb-close" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button class="lb-btn lb-prev" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><img alt="Foto ampliada"/><button class="lb-btn lb-next" aria-label="Próxima"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button><div class="lb-count"></div>';
+  document.body.appendChild(lb);
+  var lbImg=lb.querySelector("img"), lbCount=lb.querySelector(".lb-count"), curItems=[], idx=0;
+  function show(i){ idx=(i+curItems.length)%curItems.length; lbImg.src=curItems[idx].src; lbCount.textContent=(idx+1)+" / "+curItems.length; }
+  function openLb(items,i){ curItems=items; show(i); lb.classList.add("open"); document.body.style.overflow="hidden"; }
+  function closeLb(){ lb.classList.remove("open"); document.body.style.overflow=""; }
+  document.addEventListener("click",function(e){
+    var g=e.target.closest&&e.target.closest(".g-item img");
+    if(g){
+      var grid=g.closest(".gallery-grid");
+      var items=Array.from(grid.querySelectorAll(".g-item img"));
+      openLb(items, items.indexOf(g));
+    }
+  });
+  lb.querySelector(".lb-next").addEventListener("click",function(){show(idx+1);});
+  lb.querySelector(".lb-prev").addEventListener("click",function(){show(idx-1);});
+  lb.querySelector(".lb-close").addEventListener("click",closeLb);
+  lb.addEventListener("click",function(e){if(e.target===lb)closeLb();});
+  document.addEventListener("keydown",function(e){
+    if(!lb.classList.contains("open"))return;
+    if(e.key==="Escape")closeLb(); if(e.key==="ArrowRight")show(idx+1); if(e.key==="ArrowLeft")show(idx-1);
+  });
+
+  // Reveals + counters da view ativa
+  function activateEffects(view){
+    view.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); });
+    view.querySelectorAll("[data-count]").forEach(function(el){
+      if(el.dataset.done) return; el.dataset.done="1";
+      if(reduce) return;
+      var target=parseFloat(el.dataset.count), pre=el.dataset.prefix||"", suf=el.dataset.suffix||"", start=performance.now();
+      function step(now){ var p=Math.min((now-start)/1500,1), e=1-Math.pow(1-p,3); el.textContent=pre+Math.floor(e*target).toLocaleString("pt-BR")+suf; if(p<1)requestAnimationFrame(step); else el.textContent=pre+target.toLocaleString("pt-BR")+suf; }
+      requestAnimationFrame(step);
+    });
+  }
+
+  // Proxy nas imagens estáticas já presentes (home, capas, logo)
+  document.querySelectorAll("img").forEach(function(im){
+    var s=im.getAttribute("src")||"";
+    if(s.indexOf("eventos.cluba.com.br")>-1){ im.src=proxy(s); }
+  });
+
+  // Roteador
+  var routes=["home","fotos","carnatrance","high-lab"];
+  function go(name){
+    if(routes.indexOf(name)<0) name="home";
+    routes.forEach(function(r){
+      var el=document.getElementById("route-"+r);
+      el.classList.toggle("active", r===name);
+    });
+    var active=document.getElementById("route-"+name);
+    var grid=active.querySelector(".gallery-grid[data-gallery]");
+    if(grid) renderGallery(grid);
+    activateEffects(active);
+    document.querySelectorAll(".nav-links a, .mobile-menu a").forEach(function(a){
+      a.removeAttribute("aria-current");
+      if(a.getAttribute("href")==="#"+name) a.setAttribute("aria-current","page");
+    });
+    window.scrollTo({top:0,behavior:"instant" in window?"instant":"auto"});
+    onScroll();
+  }
+  window.addEventListener("hashchange",function(){ go(location.hash.replace("#","")||"home"); });
+  go(location.hash.replace("#","")||"home");
+})();
+
+</script>
+</body>
+</html>

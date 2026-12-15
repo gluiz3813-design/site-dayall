@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sobre — Dayall</title>
+  <meta name="description" content="Conheça a Dayall: agência de design, web e IA fundada em Embu das Artes, SP." />
+  <meta property="og:title" content="Sobre a Dayall" />
+  <meta property="og:description" content="Design de alto nível, tecnologia moderna e parceria de verdade." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap">
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" href="favicon-192.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="stylesheet" href="assets/style.css?v=20261112b" />
+  <link rel="stylesheet" href="assets/motion.css?v=20261112b" />
+  <style>
+    .sb-hero{padding:9rem 1.5rem 4rem;display:grid;gap:3rem;align-items:center}
+    @media (min-width:900px){.sb-hero{grid-template-columns:1.35fr 1fr;padding-top:10rem;min-height:88svh}}
+    .sb-hero h1{font-family:var(--font-display);font-weight:800;font-size:clamp(3.2rem,8vw,7rem);line-height:.92;letter-spacing:-.045em}
+    .sb-hero p{margin-top:1.75rem;font-size:1.2rem;line-height:1.6;color:var(--fg70);max-width:34rem}
+    .sb-marca{position:relative;display:grid;place-items:center;aspect-ratio:1;max-width:420px;width:100%;margin:0 auto;border-radius:28px;background:#121212;border:1px solid var(--glass-bd);overflow:hidden;
+      clip-path:circle(0% at 50% 50%);animation:sb-abre 1.4s .3s var(--expo) forwards}
+    .sb-marca img{width:52%;transform:translateY(14%);opacity:0;animation:sb-sobe 1s .9s var(--expo) forwards}
+    .sb-marca span{position:absolute;bottom:1.25rem;left:1.5rem;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--fg60)}
+    @keyframes sb-abre{to{clip-path:circle(75% at 50% 50%)}}
+    @keyframes sb-sobe{to{transform:none;opacity:1}}
+
+    .sb-manifesto{padding:6rem 1.5rem 7rem}
+    .sb-manifesto p{font-family:var(--font-display);font-weight:700;font-size:clamp(1.9rem,4.4vw,3.6rem);line-height:1.12;letter-spacing:-.03em;max-width:22ch}
+    .sb-manifesto .w{color:rgba(245,245,245,.16);transition:color .35s}
+    .sb-manifesto .w.on{color:var(--fg)}
+    .sb-manifesto .w.on.red{color:var(--red-texto)}
+
+    .sb-titulo{font-family:var(--font-display);font-weight:800;font-size:clamp(2.4rem,5vw,4.2rem);line-height:1;letter-spacing:-.04em}
+
+    .sb-historia{padding:3rem 1.5rem 7rem}
+    .sb-linha ol{list-style:none}
+    .sb-linha{position:relative;margin-top:3.5rem;padding-left:2.25rem}
+    .sb-linha::before{content:'';position:absolute;left:0;top:.4rem;bottom:.4rem;width:2px;background:var(--glass-bd)}
+    .sb-linha-cheia{position:absolute;left:0;top:.4rem;bottom:.4rem;width:2px;background:var(--primary);transform:scaleY(0);transform-origin:top}
+    .sb-ano{position:relative;display:grid;gap:.5rem;padding:0 0 3.5rem}
+    @media (min-width:768px){.sb-ano{grid-template-columns:12rem 1fr;gap:2rem;align-items:baseline}}
+    .sb-ano::before{content:'';position:absolute;left:-2.25rem;top:.85rem;width:12px;height:12px;margin-left:-5px;border-radius:50%;background:#0a0a0a;border:2px solid var(--glass-bd);transition:background .4s,border-color .4s}
+    .sb-ano.on::before{background:var(--primary);border-color:var(--primary)}
+    .sb-ano b{font-family:var(--font-display);font-weight:800;font-size:clamp(2.6rem,5vw,4rem);letter-spacing:-.04em;line-height:1;color:rgba(245,245,245,.18);transition:color .5s}
+    .sb-ano.on b{color:var(--fg)}
+    .sb-ano h3{font-size:1.4rem;font-weight:700}
+    .sb-ano p{margin-top:.4rem;color:var(--fg70);line-height:1.6}
+
+    .sb-valores{padding:3rem 1.5rem 7rem}
+    .sb-val{list-style:none;margin-top:3rem;display:grid;border-top:1px solid var(--glass-bd)}
+    @media (min-width:768px){.sb-val{grid-template-columns:1fr 1fr}.sb-val li:nth-child(odd){border-right:1px solid var(--glass-bd)}}
+    .sb-val li{position:relative;padding:2.25rem 1.75rem 2.5rem;border-bottom:1px solid var(--glass-bd);overflow:hidden;isolation:isolate}
+    .sb-val li::before{content:'';position:absolute;inset:0;background:var(--primary);z-index:-1;transform:scaleY(0);transform-origin:bottom;transition:transform .55s var(--expo)}
+    .sb-val li:hover::before{transform:none}
+    .sb-val i{font-style:normal;font-family:var(--font-display);font-weight:800;font-size:.9rem;letter-spacing:.1em;color:var(--red-texto);transition:color .3s}
+    .sb-val h3{margin-top:.9rem;font-family:var(--font-display);font-size:clamp(1.5rem,2.6vw,2.1rem);font-weight:800;letter-spacing:-.03em;line-height:1.05}
+    .sb-val p{margin-top:.6rem;color:var(--fg70);transition:color .3s}
+    .sb-val li:hover i,.sb-val li:hover p{color:#fff}
+
+    .sb-quem{padding:3rem 1.5rem 7rem}
+    .sb-quem>p{margin-top:1.5rem;max-width:40rem;color:var(--fg70);font-size:1.1rem;line-height:1.65}
+    .sb-socios{margin-top:3rem;display:grid;gap:1.25rem}
+    @media (min-width:700px){.sb-socios{grid-template-columns:1fr 1fr}}
+    .sb-socio{display:flex;align-items:center;gap:1.25rem;padding:1.5rem;border:1px solid var(--glass-bd);border-radius:20px;background:#111;transition:border-color .3s,transform .4s var(--expo)}
+    .sb-socio:hover{border-color:rgba(192,0,26,.6);transform:translateY(-4px)}
+    .sb-socio b{flex:none;display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:var(--primary);color:#fff;font-family:var(--font-display);font-weight:800;font-size:1.5rem}
+    .sb-socio h3{font-size:1.2rem;font-weight:700}
+    .sb-socio p{margin-top:.25rem;font-size:.9rem;color:var(--fg60)}
+
+    .sb-cta{padding:0 1.5rem 7rem}
+    .sb-cta-in{max-width:1280px;margin:0 auto;border-radius:1.5rem;padding:clamp(2.5rem,6vw,5rem) 2rem;text-align:center;background:var(--primary);color:#fff}
+    .sb-cta-in h3{font-family:var(--font-display);font-size:clamp(2rem,5vw,3.6rem);font-weight:800;line-height:1.02;letter-spacing:-.035em}
+    .sb-cta-in .btn-branco{display:inline-flex;align-items:center;gap:.5rem;margin-top:2rem;padding:.95rem 1.6rem;border-radius:999px;background:#fff;color:#0a0a0a;font-weight:600;transition:transform .3s}
+    .sb-cta-in .btn-branco:hover{transform:translateY(-2px)}
+
+    .sb-entra{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .9s var(--expo)}
+    .sb-entra.on{opacity:1;transform:none}
+
+    @media (prefers-reduced-motion:reduce){
+      .sb-marca,.sb-marca img{animation:none;clip-path:none;opacity:1;transform:none}
+      .sb-manifesto .w{color:var(--fg)}
+      .sb-entra{opacity:1;transform:none}
+      .sb-linha-cheia{transform:none}
+    }
+  </style>
+</head>
+<body class="page">
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo" aria-label="Dayall">
+      <img src="assets/logo/dayall-wordmark-cropped.png" alt="Dayall" />
+    </a>
+    <div class="nav-links">
+      <a href="index.html"     class="nav-link">Início</a>
+      <a href="planos.html" class="nav-link">Planos</a>
+      <a href="portfolio.html" class="nav-link">Portfólio</a>
+      <a href="sobre.html"     class="nav-link">Sobre</a>
+      <a href="contato.html"   class="nav-link">Contato</a>
+      <a href="https://wa.me/5511950272722?text=Ol%C3%A1%20Dayall%2C%20quero%20saber%20mais"
+         target="_blank" rel="noreferrer" class="btn-primary" style="padding:.5rem 1.25rem;font-size:.875rem;">
+        Falar no WhatsApp
+      </a>
+    </div>
+    <div class="nav-actions">
+      <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+  <div id="mobile-menu">
+    <a href="index.html"     class="nav-link">Início</a>
+    <a href="planos.html" class="nav-link">Planos</a>
+    <a href="portfolio.html" class="nav-link">Portfólio</a>
+    <a href="sobre.html"     class="nav-link">Sobre</a>
+    <a href="contato.html"   class="nav-link">Contato</a>
+    <a href="https://wa.me/5511950272722?text=Ol%C3%A1%20Dayall%2C%20quero%20saber%20mais"
+       target="_blank" rel="noreferrer" class="btn-primary" style="text-align:center;">
+      Falar no WhatsApp
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="sb-hero container">
+  <div>
+    <h1>Sobre a <span class="red">Dayall</span>.</h1>
+    <p>Uma agência digital com cabeça de designer, alma de tecnologia e coração de Embu das Artes.</p>
+  </div>
+  <div class="sb-marca" aria-hidden="true">
+    <img src="assets/logo/dayall-mark-vermelho.png" alt="">
+    <span>Embu das Artes · SP</span>
+  </div>
+</section>
+
+<!-- MANIFESTO: as palavras acendem com a rolagem -->
+<section class="sb-manifesto container">
+  <p id="manifesto"><span class="w">A</span> <span class="w">Dayall</span> <span class="w">nasceu</span> <span class="w">da</span> <span class="w">combinação</span> <span class="w">entre</span> <span class="w red">design</span> <span class="w">de</span> <span class="w">alto</span> <span class="w">nível</span> <span class="w">e</span> <span class="w red">tecnologia</span> <span class="w">moderna.</span> <span class="w">Somos</span> <span class="w">de</span> <span class="w">Embu</span> <span class="w">das</span> <span class="w">Artes,</span> <span class="w">com</span> <span class="w">visão</span> <span class="w">nacional,</span> <span class="w">e</span> <span class="w">entregamos</span> <span class="w">o</span> <span class="w">que</span> <span class="w">vai</span> <span class="w">além</span> <span class="w">do</span> <span class="w">visual:</span> <span class="w">estratégia,</span> <span class="w">performance</span> <span class="w">e</span> <span class="w red">resultado.</span></p>
+</section>
+
+<!-- HISTÓRIA -->
+<section class="sb-historia container">
+  <h2 class="sb-titulo sb-entra">Nossa <span class="serif red">história</span>.</h2>
+  <div class="sb-linha" id="linha">
+    <span class="sb-linha-cheia" aria-hidden="true"></span>
+    <ol>
+    <li class="sb-ano"><b>2023</b><div><h3>Fundação da Dayall</h3><p>Nasce a agência, com foco em design e web.</p></div></li>
+    <li class="sb-ano"><b>2024</b><div><h3>Primeiros clientes e expansão</h3><p>Novos serviços e clientes em todo o Brasil.</p></div></li>
+    <li class="sb-ano"><b>2025</b><div><h3>Integração de IA nos projetos</h3><p>Automações inteligentes entram no portfólio.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- VALORES -->
+<section class="sb-valores container">
+  <h2 class="sb-titulo sb-entra">No que <span class="serif red">acreditamos</span>.</h2>
+  <ul class="sb-val">
+    <li class="sb-entra"><i>01</i><h3>Qualidade sem concessões</h3><p>Cada detalhe é decidido com intenção.</p></li>
+    <li class="sb-entra"><i>02</i><h3>Design com propósito</h3><p>Beleza que serve ao negócio, não o contrário.</p></li>
+    <li class="sb-entra"><i>03</i><h3>Tecnologia a serviço do negócio</h3><p>Stack moderna, performance e escalabilidade.</p></li>
+    <li class="sb-entra"><i>04</i><h3>Parceria de verdade</h3><p>Comunicação direta, transparente e contínua.</p></li>
+  </ul>
+</section>
+
+<!-- QUEM SOMOS -->
+<section class="sb-quem container">
+  <h2 class="sb-titulo sb-entra">Quem <span class="serif red">somos</span>.</h2>
+  <p class="sb-entra">Somos co-fundadores da Dayall, estudantes de engenharia da computação com anos de experiência em design. Acreditamos que o melhor projeto é aquele que o cliente não precisa explicar duas vezes.</p>
+  <div class="sb-socios">
+    <div class="sb-socio sb-entra"><b>MR</b><div><h3>Matheus Ricardo</h3><p>Co-fundador · Design &amp; Direção criativa</p></div></div>
+    <div class="sb-socio sb-entra"><b>LF</b><div><h3>Luiz Fernando</h3><p>Co-fundador · Tecnologia &amp; Automação IA</p></div></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="sb-cta">
+  <div class="sb-cta-in">
+    <h3>Vamos construir o seu digital?</h3>
+    <a href="https://wa.me/5511950272722?text=Ol%C3%A1%20Dayall%2C%20quero%20saber%20mais" target="_blank" rel="noreferrer" class="btn-branco">Falar no WhatsApp <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo"><img src="assets/logo/dayall-wordmark-cropped.png" alt="Dayall"/></div>
+      <p class="footer-desc">Agência digital especializada em websites, design e automações com IA.</p>
+    </div>
+    <div>
+      <p class="footer-heading">Navegação</p>
+      <div class="footer-links">
+        <a href="index.html">Início</a>
+        <a href="planos.html">Planos</a><a href="portfolio.html">Portfólio</a>
+        <a href="sobre.html">Sobre</a>
+        <a href="contato.html">Contato</a>
+      </div>
+    </div>
+    <div>
+      <p class="footer-heading">Contato</p>
+      <div class="footer-links">
+        <a href="mailto:vendas@dayall.com.br">vendas@dayall.com.br</a>
+        <a href="https://dayall.com.br">dayall.com.br</a>
+        <span style="color:var(--fg70)">Embu das Artes, SP</span>
+        <a href="https://instagram.com/dayallbr" target="_blank" rel="noreferrer">@dayallbr</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p id="footer-year">© 2025 Dayall. Todos os direitos reservados.</p>
+    <p>Feito com precisão em Embu das Artes, SP.</p>
+  </div>
+</footer>
+
+<script src="assets/main.js?v=20261112b"></script>
+<script src="assets/motion.js?v=20261112b"></script>
+<script>
+  document.getElementById('footer-year').textContent=`© ${new Date().getFullYear()} Dayall. Todos os direitos reservados.`;
+  (()=>{
+    const calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.25});
+    document.querySelectorAll('.sb-entra,.sb-ano').forEach(el=>io.observe(el));
+    if(calmo) return;
+    // manifesto e linha do tempo: um cálculo por quadro, só mexe no DOM quando algo muda
+    const man=document.getElementById('manifesto'), ws=[...man.querySelectorAll('.w')];
+    const linha=document.getElementById('linha'), cheia=linha.querySelector('.sb-linha-cheia');
+    let acesas=-1, pedido=false;
+    const atualizar=()=>{
+      pedido=false;
+      const r=man.getBoundingClientRect(), h=innerHeight;
+      const p=Math.min(Math.max((h*.85-r.top)/(r.height+h*.35),0),1);
+      const n=Math.round(p*ws.length);
+      if(n!==acesas){ws.forEach((w,k)=>w.classList.toggle('on',k<n));acesas=n;}
+      const l=linha.getBoundingClientRect();
+      cheia.style.transform='scaleY('+Math.min(Math.max((h*.6-l.top)/l.height,0),1)+')';
+    };
+    addEventListener('scroll',()=>{if(!pedido){pedido=true;requestAnimationFrame(atualizar)}},{passive:true});
+    atualizar();
+  })();
+</script>
+</body>
+</html>

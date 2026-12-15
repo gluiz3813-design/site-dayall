@@ -1,0 +1,9 @@
+.env
+*.zip
+*.rar
+
+# propostas de clientes: nunca subir
+proposta_*.html
+.env
+.env.*
+!.env.example

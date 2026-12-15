@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Planos — Dayall</title>
+  <meta name="description" content="Planos mensais da Dayall: Perfil da Empresa no Google, site e WhatsApp para negócios locais. Sem fidelidade, a partir de R$ 149 por mês." />
+  <meta property="og:title" content="Planos Dayall — Seu negócio encontrado no Google" />
+  <meta property="og:description" content="Websites, design e automações com IA. Agência digital em Embu das Artes, SP." />
+  <meta property="og:image" content="og-image.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap">
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" href="favicon-192.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="stylesheet" href="assets/style.css?v=20261112b" />
+  <link rel="stylesheet" href="assets/motion.css?v=20261112b" />
+  
+<style>
+/* Planos no visual do site: escuro, vermelho e serifa */
+.planos-pg{--linha:var(--glass-bd);--grafite:var(--fg60);--papel:rgba(255,255,255,.025)}
+body.light .planos-pg{--papel:rgba(0,0,0,.03)}
+.planos-pg .wrap{max-width:1280px;margin:0 auto;padding:0 1.5rem}
+.planos-pg section{padding:7rem 0;position:relative}
+.planos-pg h1{font-size:clamp(2.6rem,6.4vw,5rem);font-weight:800;letter-spacing:-.045em;line-height:.98;max-width:14ch;margin-top:1rem}
+.planos-pg h2{font-size:clamp(2rem,4.5vw,3.4rem);font-weight:800;letter-spacing:-.035em;max-width:18ch;margin-top:1rem}
+.planos-pg .apoio{color:var(--fg70);font-size:1.08rem;max-width:52ch;margin-top:1.1rem;line-height:1.6}
+.planos-pg .papel{background:var(--papel);border-block:1px solid var(--glass-bd)}
+.planos-pg .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;font-weight:500;font-size:.95rem;border-radius:999px;padding:.9em 1.6em;transition:transform .35s var(--spring),box-shadow .3s,background .2s,color .2s}
+.planos-pg .btn:hover{transform:translateY(-2px) scale(1.03)}
+.planos-pg .btn svg{width:1.15em;height:1.15em}
+.planos-pg .btn-vermelho{background:var(--primary);color:#fff}
+.planos-pg .btn-vermelho:hover{box-shadow:0 10px 35px rgba(192,0,26,.5)}
+.planos-pg .btn-preto{background:var(--fg);color:var(--bg)}
+.planos-pg .btn-linha{box-shadow:inset 0 0 0 1.5px var(--fg40);color:var(--fg)}
+.planos-pg .btn-linha:hover{box-shadow:inset 0 0 0 1.5px var(--primary)}
+.traco{display:block;width:min(320px,70%);height:18px;margin-top:22px}
+.traco path{fill:none;stroke:var(--primary);stroke-width:7;stroke-linecap:round;stroke-dasharray:340;stroke-dashoffset:340;animation:risca 1.2s .6s cubic-bezier(.65,0,.35,1) forwards;filter:drop-shadow(0 0 8px rgba(255,40,60,.7))}
+@keyframes risca{to{stroke-dashoffset:0}}
+
+/* abertura */
+.abertura{overflow:hidden}
+.abertura .wrap{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:4rem;align-items:center;padding-top:4rem;padding-bottom:6rem}
+.ramo{margin-top:2rem}
+.ramo label{display:block;font-weight:600;margin-bottom:.75rem}
+.ramos{display:flex;flex-wrap:wrap;gap:.5rem}
+.ramos button{border:1px solid var(--glass-bd);background:var(--glass-bg);color:var(--fg70);border-radius:999px;padding:.55em 1.05em;font-size:.92rem;transition:border-color .2s,background .2s,color .2s,transform .3s var(--spring)}
+.ramos button:hover{border-color:var(--primary);color:var(--fg);transform:translateY(-2px)}
+.ramos button[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:#fff}
+.abertura .acoes{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.8rem}
+
+/* simulador */
+.simulador{position:relative;justify-self:center;width:100%;max-width:370px}
+.celular{background:#16161a;border-radius:46px;padding:11px;box-shadow:0 0 0 1.5px rgba(255,80,90,.4),0 0 70px rgba(192,0,26,.35),0 50px 90px -30px rgba(0,0,0,.7);animation:flutua 6s ease-in-out infinite}
+@keyframes flutua{50%{transform:translateY(-10px) rotate(-1deg)}}
+.tela{background:#fff;color:#202124;border-radius:36px;overflow:hidden;height:600px;font-family:Roboto,Arial,sans-serif}
+.busca{margin:18px 16px 0;border:1.5px solid #DFE1E5;border-radius:999px;padding:11px 18px;font-size:.9rem;color:#5F6368;display:flex;gap:10px;align-items:center;white-space:nowrap;overflow:hidden}
+.busca svg{width:18px;height:18px;flex:none}
+.fotos{display:grid;grid-template-columns:2fr 1fr;gap:4px;height:150px;margin-top:14px}
+.fotos div,.fotos span{transition:background-color .5s ease}
+.fotos .grande{background:var(--foto1,#E8EAED)}
+.fotos .pequenas{display:grid;grid-template-rows:1fr 1fr;gap:4px}
+.fotos .pequenas span{display:block;background:var(--foto2,#E8EAED)}
+.fotos .pequenas span+span{background:var(--foto3,#E8EAED)}
+.sem-foto{display:grid;place-items:center;height:100%;color:#9AA0A6;font-size:.8rem}
+.ficha{padding:16px 18px}
+.nome{font-size:1.25rem;font-weight:500}
+.linha-g{font-size:.85rem;color:#5F6368;margin-top:3px}
+.estrelas{color:#FBBC04;letter-spacing:1px}
+.aberto{color:#188038}
+.botoes{display:flex;gap:7px;margin-top:14px}
+.botoes span{flex:1;text-align:center;font-size:.78rem;font-weight:500;padding:9px 0;border-radius:999px;background:#E8F0FE;color:#0B57D0}
+.botoes .principal{background:#25D366;color:#fff}
+.bloco{margin-top:14px;font-size:.82rem}
+.bloco b{display:block;font-size:.9rem;font-weight:500;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{border:1px solid #DADCE0;border-radius:999px;padding:4px 10px}
+.resposta{color:#5F6368;border-left:3px solid #DADCE0;padding-left:10px;line-height:1.45}
+.so-depois{transition:opacity .45s ease,max-height .5s ease;opacity:1;max-height:200px;overflow:hidden}
+.simulador[data-estado="antes"] .so-depois{opacity:0;max-height:0}
+.simulador[data-estado="depois"] .so-antes{display:none}
+.simulador[data-estado="antes"] .fotos{--foto1:#E8EAED;--foto2:#E8EAED;--foto3:#E8EAED}
+.simulador[data-estado="depois"] .sem-foto{display:none}
+.pops{position:absolute;inset:0;pointer-events:none}
+.pop{position:absolute;white-space:nowrap;background:rgba(20,20,24,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.12);color:#f5f5f5;border-radius:999px;padding:.5rem .9rem;font-size:.8rem;box-shadow:0 14px 30px rgba(0,0,0,.4);opacity:0;transform:scale(.6) translateY(10px);transition:opacity .4s var(--d),transform .6s var(--d) var(--spring)}
+.pop b{color:#ff4d5e;font-family:var(--font-display);font-size:1rem;font-variant-numeric:tabular-nums}
+.simulador[data-estado="depois"] .pop{opacity:1;transform:none}
+.alternar{display:flex;gap:4px;margin:18px auto 0;background:var(--glass-bg);border:1px solid var(--glass-bd);border-radius:999px;padding:4px;width:max-content}
+.alternar button{border-radius:999px;padding:.5em 1.1em;color:var(--fg60);font-weight:500;font-size:.9rem;transition:background .2s,color .2s}
+.alternar button[aria-pressed="true"]{background:var(--primary);color:#fff}
+.legenda{text-align:center;color:var(--fg40);font-size:.8rem;margin-top:10px}
+
+/* tabela */
+.planos-topo{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap}
+.planos-topo .apoio{max-width:44ch}
+.tabela{margin-top:3rem;border-radius:28px;border:1px solid var(--glass-bd);background:var(--glass-bg);overflow:hidden}
+.tabela table{width:100%;border-collapse:collapse;font-size:.97rem}
+.tabela th,.tabela td{padding:15px 22px;border-bottom:1px solid var(--glass-bd);text-align:center}
+.tabela th:first-child,.tabela td:first-child{text-align:left;width:34%;color:var(--fg70)}
+.tabela tbody tr{transition:background .2s}
+.tabela tbody tr:hover{background:rgba(192,0,26,.06)}
+.tabela tbody tr:last-child td{border-bottom:0}
+.tabela thead th{vertical-align:top;padding-top:30px;padding-bottom:28px;font-weight:400}
+.tabela thead th:first-child{vertical-align:bottom;font-size:.9rem}
+.cab-nome{display:block;font-family:var(--font-display);font-size:1.25rem;font-weight:700}
+.cab-preco{white-space:nowrap;display:block;font-family:var(--font-display);font-size:2.6rem;font-weight:800;letter-spacing:-.04em;line-height:1.05;margin-top:12px}
+.cab-preco small{font-size:1rem;font-weight:500;color:var(--fg60);letter-spacing:0}
+.cab-impl{display:block;font-size:.85rem;color:var(--fg60);margin-top:4px}
+.tabela thead .btn{margin-top:18px;width:100%;font-size:.9rem;padding:.75em 1em}
+.col-p{background:rgba(192,0,26,.07)}
+.tabela thead .col-p{background:linear-gradient(180deg,var(--primary),#6a000e);color:#fff}
+.tabela thead .col-p .cab-preco small,.tabela thead .col-p .cab-impl{color:rgba(255,255,255,.75)}
+.tabela thead .col-p .btn-vermelho{background:#fff;color:var(--primary)}
+.cab-indicado{display:block;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;margin-bottom:6px}
+.ok{color:var(--primary);font-weight:700;font-size:1.1rem}
+.nao{color:var(--fg40)}
+.rodape-planos{display:flex;flex-wrap:wrap;gap:10px 34px;margin-top:26px;color:var(--fg60);font-size:.95rem}
+.rodape-planos b{color:var(--fg);font-weight:600}
+.abas-planos{display:none}
+
+/* como funciona */
+.etapas{list-style:none;padding:0;margin:3.5rem 0 0;display:grid;grid-template-columns:repeat(3,1fr);counter-reset:etapa;position:relative}
+.etapas::before{content:"";position:absolute;left:0;right:0;top:21px;height:2px;background:linear-gradient(90deg,var(--primary),var(--glass-bd))}
+.etapas li{counter-increment:etapa;position:relative;padding-right:40px}
+.etapas li::before{content:counter(etapa,decimal-leading-zero);position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--bg);border:1px solid var(--glass-bd);color:var(--primary);font-family:var(--font-display);font-weight:700;margin-bottom:22px}
+.etapas li:last-child::before{background:var(--primary);color:#fff;border-color:var(--primary)}
+.etapas h3{font-size:1.2rem;font-weight:700}
+.etapas p{color:var(--fg60);margin-top:8px;line-height:1.55}
+
+/* relatório */
+.relatorio .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4rem;align-items:center}
+.conversa{background:#0b141a;border-radius:28px;padding:26px 22px;max-width:460px;width:100%;margin:0 auto;border:1px solid rgba(255,255,255,.06);box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.conversa-topo{display:flex;align-items:center;gap:12px;background:#1f2c34;border-radius:16px;padding:10px 14px;margin-bottom:18px}
+.conversa-topo img{height:18px}
+.conversa-topo span{font-size:.82rem;color:#8696a0}
+.balao{background:#202c33;color:#e9edef;border-radius:4px 18px 18px 18px;padding:14px 16px 10px;font-size:.95rem;line-height:1.5;max-width:92%}
+.balao+.balao{margin-top:8px}
+.balao ul{list-style:none;padding:0;margin:8px 0}
+.balao li{display:flex;justify-content:space-between;gap:16px;padding:3px 0;border-bottom:1px dashed rgba(255,255,255,.12)}
+.balao li:last-child{border-bottom:0}
+.balao li b{font-weight:700;color:#fff}
+.hora{display:block;text-align:right;font-size:.72rem;color:#8696a0;margin-top:4px}
+.exemplo{font-size:.8rem;color:var(--fg40);margin-top:14px;text-align:center}
+
+/* perguntas */
+.perguntas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:3rem}
+.perguntas>div{border:1px solid var(--glass-bd);background:var(--glass-bg);border-radius:20px;padding:1.5rem;transition:border-color .3s,transform .4s var(--quart)}
+.perguntas>div:hover{border-color:rgba(192,0,26,.4);transform:translateY(-4px)}
+.perguntas h3{font-size:1.08rem;font-weight:700;letter-spacing:-.01em}
+.perguntas p{color:var(--fg60);margin-top:8px;line-height:1.55}
+
+/* final */
+.final{background:var(--primary);color:#fff;overflow:hidden}
+.final .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3.5rem;align-items:center}
+.final .apoio{color:rgba(255,255,255,.8)}
+.final .red{color:#0a0a0a}
+.escrever{background:#0a0a0a;border-radius:24px;padding:22px;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.escrever label{display:block;font-size:.9rem;color:rgba(245,245,245,.65);margin-bottom:10px}
+.escrever textarea{width:100%;min-height:110px;resize:vertical;border:1.5px solid #2E3036;background:#111;color:#fff;border-radius:16px;padding:14px 16px;font:inherit;font-size:1rem;line-height:1.5}
+.escrever textarea:focus{outline:none;border-color:var(--primary)}
+.escrever .btn{width:100%;margin-top:14px}
+.barra-wa{display:none}
+
+@media (max-width:960px){
+  .abertura .wrap,.relatorio .wrap,.final .wrap{grid-template-columns:minmax(0,1fr)}
+  .abertura .wrap{padding-top:2rem;padding-bottom:4rem;gap:3rem}
+  .planos-pg section{padding:5rem 0}
+  .perguntas{grid-template-columns:minmax(0,1fr)}
+  .etapas{grid-template-columns:minmax(0,1fr);gap:30px}
+  .etapas::before{left:21px;right:auto;top:0;bottom:0;width:2px;height:auto;background:linear-gradient(var(--primary),var(--glass-bd))}
+  .etapas li{padding:0 0 0 68px}
+  .etapas li::before{position:absolute;left:0;top:0;margin:0}
+  .tabela{display:none}
+  .abas-planos{display:block;margin-top:2.25rem}
+  .abas{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--glass-bg);border:1px solid var(--glass-bd);border-radius:999px;padding:4px}
+  .abas button{border-radius:999px;padding:.65em 0;font-weight:600;color:var(--fg60)}
+  .abas button[aria-selected="true"]{background:var(--primary);color:#fff}
+  .painel-plano{background:var(--glass-bg);border:1px solid var(--glass-bd);border-radius:24px;padding:26px 22px;margin-top:14px;animation:intro-in .5s var(--expo)}
+  .painel-plano h3{font-size:1.3rem;font-weight:700}
+  .painel-plano .para{color:var(--fg60);font-size:.95rem;margin-top:4px}
+  .painel-plano ul{list-style:none;padding:0;margin:20px 0 22px}
+  .painel-plano li{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:11px 0;border-bottom:1px solid var(--glass-bd);font-size:.95rem;color:var(--fg70)}
+  .painel-plano li:last-child{border-bottom:0}
+  .painel-plano li>:last-child{flex:none;text-align:right}
+  .painel-plano .btn{width:100%}
+  .barra-wa{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:90;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+  .planos-pg{padding-bottom:78px}
+  .pop{font-size:.72rem}
+  .pops .pop:nth-child(1){left:-4%!important}
+  .pops .pop:nth-child(2){right:-4%!important}
+  .pops .pop:nth-child(3){left:-2%!important}
+}
+@media (max-width:420px){.tela{height:570px}.botoes span{font-size:.72rem}}
+</style>
+</head>
+<body class="page planos-pg">
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo" aria-label="Dayall — Início">
+      <img src="assets/logo/dayall-wordmark-cropped.png" alt="Dayall" />
+    </a>
+    <div class="nav-links">
+      <a href="index.html"     class="nav-link">Início</a>
+      <a href="planos.html" class="nav-link">Planos</a>
+      <a href="portfolio.html" class="nav-link">Portfólio</a>
+      <a href="sobre.html"     class="nav-link">Sobre</a>
+      <a href="contato.html"   class="nav-link">Contato</a>
+      <a href="https://wa.me/5511950272722?text=Ol%C3%A1%20Dayall%2C%20quero%20saber%20mais" target="_blank" rel="noreferrer" class="btn-primary" data-magnetic style="padding:.5rem 1.25rem;font-size:.875rem;">Falar no WhatsApp</a>
+    </div>
+    <div class="nav-actions">
+      <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="mobile-menu">
+    <a href="index.html" class="nav-link">Início</a>
+    <a href="planos.html" class="nav-link">Planos</a>
+    <a href="portfolio.html" class="nav-link">Portfólio</a>
+    <a href="sobre.html" class="nav-link">Sobre</a>
+    <a href="contato.html" class="nav-link">Contato</a>
+    <a href="https://wa.me/5511950272722?text=Ol%C3%A1%20Dayall%2C%20quero%20saber%20mais" target="_blank" rel="noreferrer" class="btn-primary" style="text-align:center;">Falar no WhatsApp</a>
+  </div>
+</nav>
+
+<main id="inicio">
+<section class="abertura" style="padding:0">
+  <div class="wrap">
+    <div>
+
+      <h1>Seu negócio <span class="serif red">encontrado</span> no Google.<br> E chamado no <span class="eco" data-eco="WhatsApp">WhatsApp</span>.</h1>
+      <svg class="traco" viewBox="0 0 320 18" aria-hidden="true" preserveAspectRatio="none"><path d="M4 13 H272 Q300 13 314 4"/></svg>
+      <p class="apoio">A Dayall organiza o seu Perfil da Empresa no Google, cria o seu site e deixa o cliente a um toque do seu WhatsApp. Uma mensalidade, sem fidelidade.</p>
+      <div class="ramo">
+        <label id="ramo-titulo">Veja como ficaria o seu negócio:</label>
+        <div class="ramos" role="group" aria-labelledby="ramo-titulo">
+          <button type="button" data-ramo="clinica" aria-pressed="true">Clínica</button>
+          <button type="button" data-ramo="oficina" aria-pressed="false">Oficina</button>
+          <button type="button" data-ramo="salao" aria-pressed="false">Salão de beleza</button>
+          <button type="button" data-ramo="restaurante" aria-pressed="false">Restaurante</button>
+          <button type="button" data-ramo="loja" aria-pressed="false">Loja</button>
+        </div>
+      </div>
+      <div class="acoes">
+        <a class="btn btn-vermelho" href="#planos">Ver os planos</a>
+        <a class="btn btn-linha" data-wa="ramo" href="https://wa.me/5511950272722">Quero isso para o meu negócio</a>
+      </div>
+    </div>
+
+    <div class="simulador" id="simulador" data-estado="antes">
+      <div class="celular">
+        <div class="tela" aria-live="polite">
+          <div class="busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg><span id="sim-busca">clínica perto de mim</span></div>
+          <div class="fotos">
+            <div class="grande"><span class="sem-foto">sem fotos</span></div>
+            <div class="pequenas"><span></span><span></span></div>
+          </div>
+          <div class="ficha">
+            <div class="nome" id="sim-nome">Sua Clínica</div>
+            <div class="linha-g so-depois"><span>4,9 </span><span class="estrelas">★★★★★</span></div>
+            <div class="linha-g"><span class="so-antes">Categoria genérica</span><span class="so-depois" id="sim-categoria">Clínica de saúde</span></div>
+            <div class="linha-g"><span class="so-antes">Horário não informado</span><span class="so-depois aberto">Aberto agora, fecha às 18h</span></div>
+            <div class="botoes">
+              <span class="so-depois principal">WhatsApp</span><span>Ligar</span><span>Rotas</span><span class="so-depois">Site</span>
+            </div>
+            <div class="bloco so-depois"><b>Serviços</b><div class="chips" id="sim-servicos"></div></div>
+            <div class="bloco so-depois"><b>Resposta do proprietário</b><div class="resposta">Obrigado pela confiança! Qualquer coisa, estamos no WhatsApp.</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="pops" aria-hidden="true">
+        <span class="pop" style="--d:.2s;left:-14%;top:22%">📍 <b data-n="21">0</b> pediram rota</span>
+        <span class="pop" style="--d:.5s;right:-12%;top:44%">💬 <b data-n="38">0</b> chamaram</span>
+        <span class="pop" style="--d:.8s;left:-8%;top:66%">⭐ <b data-n="6">0</b> avaliações respondidas</span>
+      </div>
+      <div class="alternar" role="group" aria-label="Comparar o perfil">
+        <button type="button" data-estado="antes" aria-pressed="true">Antes</button>
+        <button type="button" data-estado="depois" aria-pressed="false">Com a Dayall</button>
+      </div>
+      <p class="legenda">Simulação de um perfil no Google.</p>
+    </div>
+  </div>
+</section>
+
+<!-- JORNADA DO CLIENTE (ref. história com linha brilhante) -->
+<section class="presa jornada" aria-label="Do Google ao seu WhatsApp">
+  <div class="presa-tela">
+    <div class="cena j-abre" data-gx="50%" data-gy="50%">
+      <video class="j-video" src="assets/video/planos-mapa.mp4" poster="assets/video/planos-mapa.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+      <p class="legenda-j">Seu negócio, <span class="serif">no mapa</span>.</p>
+    </div>
+    <div class="cena" data-gx="50%" data-gy="45%">
+      <p class="legenda-j">Alguém <span class="serif">procura</span>.</p>
+      <div class="palco"><div class="cel"><div class="cel-tela">
+        <div class="cel-busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg><span data-digita="dentista perto de mim"></span><i class="cursor"></i></div>
+        <div class="cel-res top"><b>Sua Clínica</b><span class="est">★★★★★</span> 4,9 · <span class="ab">Aberto agora</span></div>
+        <div class="cel-res"><b>Clínica sem foto</b>Horário não informado</div>
+        <div class="cel-res"><b>Consultório</b>Sem avaliações</div>
+      </div></div></div>
+    </div>
+    <div class="cena" data-gx="50%" data-gy="50%">
+      <p class="legenda-j">E <span class="serif">encontra</span> você.</p>
+      <div class="palco"><div class="cel"><div class="cel-tela">
+        <div class="cel-fotos"><i></i><span><i></i><i></i></span></div>
+        <div class="cel-ficha"><b>Sua Clínica</b><span class="est" style="color:#fbbc04">★★★★★</span> 4,9 · Clínica odontológica<br><span style="color:#188038">Aberto agora</span> · fecha às 19h
+          <div class="cel-botoes"><span class="wa">WhatsApp</span><span>Ligar</span><span>Rotas</span><span>Site</span></div>
+          <div class="cel-chips"><span>Limpeza</span><span>Clareamento</span><span>Avaliação</span></div>
+        </div>
+      </div></div></div>
+    </div>
+    <div class="cena" data-gx="60%" data-gy="55%">
+      <p class="legenda-j">Vê o <span class="serif">caminho</span>.</p>
+      <div class="palco"><div class="mapa">
+        <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g class="quadras"><rect class="quadra" x="20" y="20" width="120" height="80" rx="6"/><rect class="quadra" x="160" y="20" width="150" height="80" rx="6"/><rect class="quadra" x="330" y="20" width="110" height="80" rx="6"/><rect class="quadra" x="460" y="20" width="160" height="80" rx="6"/><rect class="quadra" x="20" y="120" width="90" height="120" rx="6"/><rect class="quadra" x="130" y="120" width="180" height="120" rx="6"/><rect class="quadra" x="330" y="120" width="140" height="120" rx="6"/><rect class="quadra" x="490" y="120" width="130" height="120" rx="6"/><rect class="quadra" x="20" y="260" width="200" height="120" rx="6"/><rect class="quadra" x="240" y="260" width="110" height="120" rx="6"/><rect class="quadra" x="370" y="260" width="250" height="120" rx="6"/></g>
+          <path class="rota brilho" pathLength="1" d="M60 380 V250 H320 V110 H480 V60"/>
+          <g class="pino"><path d="M480 18c-12 0-21 9-21 21 0 16 21 33 21 33s21-17 21-33c0-12-9-21-21-21z" fill="#ff2a40"/><circle cx="480" cy="39" r="7" fill="#fff"/></g>
+        </svg>
+        <div class="mapa-card"><b>Sua Clínica</b>6 min · 1,2 km</div>
+      </div></div>
+    </div>
+    <div class="cena" data-gx="50%" data-gy="40%">
+      <p class="legenda-j">E <span class="serif">chama</span>.</p>
+      <div class="palco"><div class="notifs">
+        <div class="notif"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg></span><div><b>Mariana</b><span>Oi! Vocês atendem hoje?</span></div><em>agora</em></div>
+        <div class="notif"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg></span><div><b>Paulo</b><span>Vi no Google, tem horário amanhã?</span></div><em>agora</em></div>
+        <div class="notif"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg></span><div><b>Ana</b><span>Quanto custa uma avaliação?</span></div><em>agora</em></div>
+      </div></div>
+    </div>
+    <div class="cena assina" data-gx="50%" data-gy="50%">
+      <div><h2>Do Google ao seu <span class="red">WhatsApp</span>.</h2>
+      <svg class="traco-svg brilho" viewBox="0 0 320 30" aria-hidden="true"><path pathLength="1" d="M6 22 H268 Q300 22 314 6"/></svg>
+      <img src="assets/logo/dayall-wordmark-cropped.png" alt="Dayall"></div>
+    </div>
+    <span class="presa-cont">01 / 06</span>
+    <span class="presa-dica">role ↓</span>
+    <span class="presa-barra"></span>
+  </div>
+</section>
+
+<section class="papel" id="planos">
+  <div class="wrap">
+    <div class="planos-topo">
+      <div><h2>Três planos. <span class="serif red">Sem fidelidade.</span></h2></div>
+      <p class="apoio">A implantação cobre o primeiro mês, quando tudo é montado. Depois, só a mensalidade, e você cancela quando quiser.</p>
+    </div>
+
+    <div class="tabela">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">O que entra em cada plano</th>
+            <th scope="col"><span class="cab-nome">Essencial</span><span class="cab-preco">R$ 149<small>/mês</small></span><span class="cab-impl">+ R$ 197 de implantação</span><a class="btn btn-linha" data-wa="plano:Essencial" href="https://wa.me/5511950272722">Escolher</a></th>
+            <th scope="col" class="col-p"><span class="cab-indicado">Indicado para a maioria</span><span class="cab-nome">Presença</span><span class="cab-preco">R$ 199<small>/mês</small></span><span class="cab-impl">+ R$ 497 de implantação</span><a class="btn btn-vermelho" data-wa="plano:Presença" href="https://wa.me/5511950272722">Escolher</a></th>
+            <th scope="col"><span class="cab-nome">Completo</span><span class="cab-preco">R$ 299<small>/mês</small></span><span class="cab-impl">+ R$ 797 de implantação</span><a class="btn btn-linha" data-wa="plano:Completo" href="https://wa.me/5511950272722">Escolher</a></th>
+          </tr>
+        </thead>
+        <tbody id="linhas-planos"></tbody>
+      </table>
+    </div>
+
+    <div class="abas-planos">
+      <div class="abas" role="tablist" aria-label="Planos">
+        <button type="button" role="tab" data-plano="0" aria-selected="false">Essencial</button>
+        <button type="button" role="tab" data-plano="1" aria-selected="true">Presença</button>
+        <button type="button" role="tab" data-plano="2" aria-selected="false">Completo</button>
+      </div>
+      <div class="painel-plano" role="tabpanel" id="painel-plano"></div>
+    </div>
+
+    <div class="rodape-planos">
+      <span><b>Sem fidelidade:</b> cancele quando quiser.</span>
+      <span><b>O domínio é seu:</b> registrado no seu nome.</span>
+      <span><b>Fora dos planos:</b> anúncios pagos, redes sociais e fotos profissionais.</span>
+    </div>
+  </div>
+</section>
+
+<section id="como-funciona">
+  <div class="wrap">
+<h2>Do primeiro <span class="serif red">oi</span> ao relatório.</h2>
+    <ol class="etapas">
+      <li><h3>Conversa de 10 minutos</h3><p>Olhamos o seu perfil e o seu site atuais, entendemos o seu negócio e indicamos o plano certo.</p></li>
+      <li><h3>Implantação</h3><p>Montamos o perfil, o site e o botão de WhatsApp. Você aprova os textos e as fotos antes de publicarmos.</p></li>
+      <li><h3>Todo mês</h3><p>Cuidamos do perfil, respondemos as avaliações e mandamos o resumo do mês no seu WhatsApp.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="papel relatorio" id="relatorio">
+  <div class="wrap">
+    <div>
+      <h2>Todo mês, o resultado chega no seu WhatsApp</h2>
+      <p class="apoio">Quantas pessoas viram o seu perfil, quantas chamaram e quantas pediram rota até você. Números do próprio Google, sem achismo e sem planilha para você abrir.</p>
+    </div>
+    <div>
+      <div class="conversa">
+        <div class="conversa-topo"><img class="logo-wa" src="assets/logo/dayall-wordmark-cropped.png" alt="Dayall"><span>online</span></div>
+        <div class="balao">
+          Oi, Carlos! Seu resumo de outubro no Google:
+          <ul>
+            <li><span>Pessoas que viram o perfil</span><b>1.240</b></li>
+            <li><span>Chamaram no WhatsApp</span><b>38</b></li>
+            <li><span>Pediram rota</span><b>21</b></li>
+            <li><span>Avaliações respondidas</span><b>6</b></li>
+          </ul>
+          <span class="hora">09:12</span>
+        </div>
+        <div class="balao">Este mês publicamos duas novidades e atualizamos as fotos da fachada. Qualquer dúvida, é só chamar.<span class="hora">09:12</span></div>
+      </div>
+      <p class="exemplo">Exemplo do formato. Os números de cada negócio dependem do ramo e da região.</p>
+    </div>
+  </div>
+</section>
+
+<section id="perguntas">
+  <div class="wrap">
+<h2>Perguntas <span class="serif red">frequentes</span>.</h2>
+    <div class="perguntas">
+      <div><h3>Tem fidelidade?</h3><p>Não. Você paga a implantação uma vez e a mensalidade enquanto quiser continuar.</p></div>
+      <div><h3>Por que existe a implantação?</h3><p>O primeiro mês concentra o trabalho: revisar o perfil inteiro, escrever os textos, montar o site e configurar o WhatsApp. A mensalidade cobre a manutenção.</p></div>
+      <div><h3>Funciona para o meu ramo?</h3><p>Para qualquer negócio que atende clientes de uma região: clínicas, oficinas, salões, restaurantes, lojas e prestadores de serviço.</p></div>
+      <div><h3>O que eu preciso fazer?</h3><p>Pouca coisa: nos dar acesso ao seu perfil no Google, mandar fotos reais do negócio e aprovar os textos.</p></div>
+      <div><h3>Vocês garantem mais clientes?</h3><p>Ninguém pode garantir isso com honestidade. Garantimos um perfil completo, um site claro e o caminho mais curto até o seu WhatsApp, e mostramos todo mês o que mudou.</p></div>
+      <div><h3>E se eu cancelar?</h3><p>O perfil no Google e o domínio continuam seus. O site sai da nossa hospedagem; se quiser levá-lo para outro lugar, combinamos a transferência.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <div>
+      <h2>Mande uma mensagem. A gente olha o seu perfil hoje.</h2>
+      <p class="apoio">Em 10 minutos mostramos o que dá para melhorar e qual plano faz sentido para o seu negócio.</p>
+    </div>
+    <form class="escrever" id="escrever">
+      <label for="mensagem">Sua mensagem para a Dayall</label>
+      <textarea id="mensagem" name="mensagem"></textarea>
+      <button class="btn btn-vermelho" type="submit">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.6-.3Z"/></svg>
+        Enviar no WhatsApp
+      </button>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div data-anim="fade-up">
+      <div class="footer-logo"><img src="assets/logo/dayall-wordmark-cropped.png" alt="Dayall"/></div>
+      <p class="footer-desc">Agência digital especializada em websites, design e automações com IA.</p>
+    </div>
+    <div data-anim="fade-up" data-delay="100">
+      <p class="footer-heading">Navegação</p>
+      <div class="footer-links">
+        <a href="index.html">Início</a><a href="planos.html">Planos</a><a href="portfolio.html">Portfólio</a><a href="sobre.html">Sobre</a><a href="contato.html">Contato</a>
+      </div>
+    </div>
+    <div data-anim="fade-up" data-delay="200">
+      <p class="footer-heading">Contato</p>
+      <div class="footer-links">
+        <a href="mailto:vendas@dayall.com.br">vendas@dayall.com.br</a>
+        <a href="https://dayall.com.br">dayall.com.br</a>
+        <span style="color:rgba(245,245,245,.7)">Embu das Artes, SP</span>
+        <a href="https://instagram.com/dayallbr" target="_blank" rel="noreferrer">@dayallbr</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p id="footer-year"></p>
+    <p>Feito com precisão em Embu das Artes, SP.</p>
+  </div>
+</footer>
+
+<a class="btn btn-vermelho barra-wa" data-wa="ramo" href="https://wa.me/5511950272722">Falar no WhatsApp</a>
+
+<script src="assets/main.js?v=20261112b"></script>
+<script src="assets/motion.js?v=20261112b"></script>
+<script>
+const WA = 'https://wa.me/5511950272722?text=';
+
+/* ramos: muda o perfil simulado e a mensagem do WhatsApp */
+const ramos = {
+  clinica:     {nome: 'Sua Clínica',     busca: 'clínica perto de mim',          categoria: 'Clínica de saúde', servicos: ['Consulta', 'Avaliação', 'Retorno'],          artigo: 'uma clínica',        cores: ['#9FB6C9', '#C9D6E0', '#7E98AE']},
+  oficina:     {nome: 'Sua Oficina',     busca: 'oficina mecânica perto de mim', categoria: 'Oficina mecânica', servicos: ['Revisão', 'Freios', 'Suspensão'],            artigo: 'uma oficina',        cores: ['#6B6E76', '#9A9DA5', '#4B4E55']},
+  salao:       {nome: 'Seu Salão',       busca: 'salão de beleza perto de mim',  categoria: 'Salão de beleza',  servicos: ['Corte', 'Coloração', 'Escova'],              artigo: 'um salão de beleza', cores: ['#D9B8B0', '#EBD3CC', '#C29A90']},
+  restaurante: {nome: 'Seu Restaurante', busca: 'restaurante perto de mim',      categoria: 'Restaurante',      servicos: ['Almoço', 'Delivery', 'Reservas'],            artigo: 'um restaurante',     cores: ['#C79A62', '#E0C29A', '#A87A45']},
+  loja:        {nome: 'Sua Loja',        busca: 'loja perto de mim',             categoria: 'Loja',             servicos: ['Pronta entrega', 'Encomendas', 'Entrega'],   artigo: 'uma loja',           cores: ['#A6B39A', '#C9D2BF', '#86957A']}
+};
+let ramoAtual = 'clinica';
+const sim = document.getElementById('simulador');
+const mensagem = document.getElementById('mensagem');
+let editouMensagem = false;
+
+const textoWa = tipo => {
+  const r = ramos[ramoAtual];
+  if (tipo.startsWith('plano:')) return `Olá! Tenho ${r.artigo} e tenho interesse no plano ${tipo.slice(6)} da Dayall.`;
+  if (tipo === 'ramo') return `Olá! Tenho ${r.artigo} e quero melhorar o meu perfil no Google.`;
+  return 'Olá! Vim pela página de planos da Dayall.';
+};
+const atualizarLinks = () => document.querySelectorAll('[data-wa]').forEach(a => a.href = WA + encodeURIComponent(textoWa(a.dataset.wa)));
+
+/* antes / com a Dayall */
+let tocou = false;
+const mostrar = estado => {
+  sim.dataset.estado = estado;
+  if (estado === 'depois') sim.querySelectorAll('.pop b').forEach(b => contar(b, +b.dataset.n, 1200));
+  sim.querySelectorAll('.alternar button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.estado === estado)));
+};
+sim.querySelectorAll('.alternar button').forEach(b => b.addEventListener('click', () => { tocou = true; mostrar(b.dataset.estado); }));
+
+const aplicarRamo = chave => {
+  ramoAtual = chave;
+  const r = ramos[chave];
+  document.getElementById('sim-nome').textContent = r.nome;
+  document.getElementById('sim-busca').textContent = r.busca;
+  document.getElementById('sim-categoria').textContent = r.categoria;
+  document.getElementById('sim-servicos').innerHTML = r.servicos.map(s => `<span>${s}</span>`).join('');
+  ['--foto1', '--foto2', '--foto3'].forEach((v, i) => sim.style.setProperty(v, r.cores[i]));
+  document.querySelectorAll('[data-ramo]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.ramo === chave)));
+  if (!editouMensagem) mensagem.value = textoWa('ramo');
+  atualizarLinks();
+};
+document.querySelectorAll('[data-ramo]').forEach(b => b.addEventListener('click', () => { tocou = true; aplicarRamo(b.dataset.ramo); mostrar('depois'); }));
+
+// o único movimento automático: quando o simulador aparece na tela, o perfil se arruma sozinho
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) mostrar('depois');
+else new IntersectionObserver((entradas, obs) => {
+  if (!entradas[0].isIntersecting) return;
+  obs.disconnect();
+  setTimeout(() => { if (!tocou) mostrar('depois'); }, 1300);
+}, {threshold: .55}).observe(sim);
+
+/* planos: os mesmos dados alimentam a tabela e as abas do celular */
+const planos = [
+  {nome: 'Essencial', preco: 149, impl: 197, para: 'Para ser encontrado no Google com um perfil completo e cuidado.'},
+  {nome: 'Presença',  preco: 199, impl: 497, para: 'Perfil no Google e site juntos, levando o cliente até o seu WhatsApp.'},
+  {nome: 'Completo',  preco: 299, impl: 797, para: 'Para ter uma marca reconhecível, além de perfil e site.'}
+];
+const itens = [
+  ['Perfil da Empresa no Google otimizado', true, true, true],
+  ['Respostas a todas as avaliações', true, true, true],
+  ['Publicações no perfil por mês', '2', '2', '4'],
+  ['Fotos, horários e informações em dia', true, true, true],
+  ['Resumo mensal no WhatsApp', true, true, true],
+  ['Site para celular, com hospedagem', false, '1 página', 'Várias páginas'],
+  ['Botão de WhatsApp com mensagem pronta', false, true, true],
+  ['Pequenas alterações no site', false, true, true],
+  ['Identidade visual completa', false, false, true],
+  ['Kit para pedir avaliações', false, false, true]
+];
+const celula = v => v === true ? '<span class="ok" aria-label="Incluso">✓</span>' : v === false ? '<span class="nao" aria-label="Não incluso">–</span>' : `<span>${v}</span>`;
+document.getElementById('linhas-planos').innerHTML = itens.map(([nome, ...vals]) =>
+  `<tr><td>${nome}</td>${vals.map((v, i) => `<td${i === 1 ? ' class="col-p"' : ''}>${celula(v)}</td>`).join('')}</tr>`).join('');
+
+const painel = document.getElementById('painel-plano');
+const mostrarPlano = i => {
+  const p = planos[i];
+  painel.innerHTML = `<h3>${p.nome}</h3><p class="para">${p.para}</p>
+    <span class="cab-preco">R$ ${p.preco}<small>/mês</small></span><span class="cab-impl">+ R$ ${p.impl} de implantação</span>
+    <ul>${itens.map(([nome, ...vals]) => `<li><span>${nome}</span>${celula(vals[i])}</li>`).join('')}</ul>
+    <a class="btn ${i === 1 ? 'btn-vermelho' : 'btn-preto'}" data-wa="plano:${p.nome}" href="#">Escolher o ${p.nome}</a>`;
+  document.querySelectorAll('[data-plano]').forEach(b => b.setAttribute('aria-selected', String(+b.dataset.plano === i)));
+  atualizarLinks();
+};
+document.querySelectorAll('[data-plano]').forEach(b => b.addEventListener('click', () => mostrarPlano(+b.dataset.plano)));
+
+/* final: a pessoa escreve e abre no WhatsApp */
+mensagem.addEventListener('input', () => editouMensagem = true);
+document.getElementById('escrever').addEventListener('submit', e => {
+  e.preventDefault();
+  window.open(WA + encodeURIComponent(mensagem.value.trim() || textoWa('ramo')), '_blank', 'noopener');
+});
+
+aplicarRamo('clinica');
+mostrarPlano(1);
+</script>
+</body>
+</html>
